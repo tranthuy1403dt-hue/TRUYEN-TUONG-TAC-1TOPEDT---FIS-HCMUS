@@ -1,0 +1,4106 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+<!-- PHẦN 1: Thông tin trang, màu sắc và kiểu chữ Arial -->
+    <title>Lựa Chọn Của Em</title>
+    <meta
+      name="claude:search"
+      content="Game nhập vai lựa chọn góc nhìn thứ nhất bằng tiếng Việt cho học sinh cấp 2, dạy kỹ năng tự bảo vệ, nói không và tìm người lớn giúp đỡ. Có hai màn riêng: con đường về nhà lúc chiều muộn và giờ ra chơi trong lớp học. Nhân vật hoạt hình, nhìn quanh, bấm chọn, xem tổng kết. First-person choice game, visual novel, safety education."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+/* Hoạt hình buổi chiều: mực mận đậm, trắng, vàng nắng, san hô, xanh ngọc. Một bảng màu cho cả hai chế độ sáng/tối. */
+:root {
+  color-scheme: light;
+  --ink: #2b1b4d;
+  --plum: #3a2768;
+  --sun: #ffcf33;
+  --coral: #ff6257;
+  --teal: #0f9d8f;
+  --paper: #fff;
+  --lilac: #ece5fb;
+  --dim: #5d5078;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--plum);
+  color: var(--ink);
+  font:
+    17px/1.45 Arial,
+    "Liberation Sans",
+    Helvetica,
+    sans-serif;
+  overflow-x: clip;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 4px solid var(--coral);
+  outline-offset: 2px;
+}
+.btn {
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 3px solid var(--ink);
+  border-bottom-width: 6px;
+  border-radius: 16px;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 700;
+}
+.btn:hover {
+  filter: brightness(1.05);
+}
+.btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 3px;
+  margin-bottom: 3px;
+}
+.btn.w {
+  background: #fff;
+}
+[hidden] {
+  display: none !important;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+svg.p {
+  display: block;
+  overflow: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+    </style>
+  </head>
+  <body>
+<!-- PHẦN 2: Màn hình chính, chọn nhân vật và chọn màn -->
+    <main id="home">
+      <style>
+#home {
+  min-height: 100%;
+  background: var(--plum);
+}
+#art {
+  position: relative;
+  height: clamp(330px, 54vh, 560px);
+  overflow: hidden;
+  background: #e8837c;
+}
+#art canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#art h1 {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(38px, 8vw, 76px);
+  line-height: 1.02;
+  font-weight: 900;
+  padding: 26px 16px 0;
+  letter-spacing: -0.02em;
+  text-shadow:
+    0 4px 0 var(--ink),
+    0 0 2px var(--ink);
+}
+#art p {
+  position: relative;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  padding: 10px 20px;
+  text-shadow: 0 1px 3px var(--ink);
+}
+#cast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -24%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+#cast svg {
+  height: clamp(250px, 42vh, 430px);
+  width: auto;
+  margin: 0 clamp(-46px, -3vw, -20px);
+}
+#menu {
+  max-width: 1080px;
+  margin: auto;
+  padding: 24px 16px 40px;
+  color: #fff;
+  display: grid;
+  gap: 26px;
+}
+#menu h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+#who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+}
+#who label.h {
+  position: relative;
+  width: 104px;
+  height: 112px;
+  border-radius: 20px;
+  border: 3px solid var(--ink);
+  background: #8fd8e8;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+}
+#who label.h + label.h {
+  background: #ffc6b8;
+}
+#who label.h svg {
+  width: 100%;
+  height: 100%;
+}
+#who label.h:has(:checked) {
+  box-shadow: 0 0 0 5px var(--sun);
+}
+#who label.h:has(:focus-visible) {
+  outline: 4px solid var(--coral);
+  outline-offset: 6px;
+}
+#who input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+#who .n {
+  flex: 1 1 200px;
+  max-width: 320px;
+  font-weight: 700;
+}
+#ten {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  height: 52px;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  padding: 0 14px;
+  background: #fff;
+  color: var(--ink);
+}
+#lvs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+}
+#lvs button {
+  padding: 0;
+  border: 4px solid var(--ink);
+  border-bottom-width: 9px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  text-align: left;
+  color: var(--ink);
+}
+#lvs button:hover {
+  transform: translateY(-3px);
+}
+#lvs .pic {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+}
+#lvs canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#lvs .pic svg {
+  position: absolute;
+  bottom: -70px;
+  height: 235px;
+  width: auto;
+}
+#lvs .tx {
+  display: block;
+  padding: 14px 18px 18px;
+}
+#lvs b {
+  display: block;
+  font-size: 24px;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+#lvs i {
+  font-style: normal;
+  float: right;
+  background: var(--teal);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+#more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+      </style>
+      <section id="art">
+        <canvas id="artc" aria-hidden="true"></canvas>
+        <h1>Lựa Chọn Của Em</h1>
+        <p>Em nhìn, em nghĩ, em quyết định.</p>
+        <div id="cast" aria-hidden="true"></div>
+      </section>
+      <section id="menu">
+        <div>
+          <h2>Em là ai?</h2>
+          <div id="who">
+            <label class="h"
+              ><input type="radio" name="hero" id="h-nam" value="nam" checked /><span class="sr"
+                >Nhân vật nam</span
+              ><svg></svg
+            ></label>
+            <label class="h"
+              ><input type="radio" name="hero" id="h-nu" value="nu" /><span class="sr"
+                >Nhân vật nữ</span
+              ><svg></svg
+            ></label>
+            <label class="n"
+              >Tên của em<input id="ten" maxlength="14" autocomplete="off" placeholder="Minh"
+            /></label>
+          </div>
+        </div>
+        <div>
+          <h2>Chọn màn chơi</h2>
+          <div id="lvs">
+            <button id="go1">
+              <span class="pic" style="display: block"><canvas></canvas></span
+              ><span class="tx"
+                ><i hidden>Đã chơi</i><b>Màn 1: Con đường về nhà</b>Chiều muộn, đường vắng, một
+                người lớn gọi em lại.</span
+              >
+            </button>
+            <button id="go2">
+              <span class="pic" style="display: block"><canvas></canvas></span
+              ><span class="tx"
+                ><i hidden>Đã chơi</i><b>Màn 2: Giờ ra chơi</b>Nhóm bạn rủ em thử những chuyện vượt
+                quá giới hạn.</span
+              >
+            </button>
+          </div>
+        </div>
+        <div id="more">
+          <button class="btn" id="bcast">Gặp các nhân vật</button
+          ><button class="btn w" data-help>Cần giúp đỡ</button>
+        </div>
+      </section>
+    </main>
+<!-- PHẦN 3: Trang giới thiệu các nhân vật -->
+    <section id="castv" hidden>
+      <style>
+#castv {
+  min-height: 100%;
+  background: #ffd98a;
+  padding: 20px 16px 50px;
+}
+#castv > div {
+  max-width: 1160px;
+  margin: auto;
+}
+#castv h2 {
+  font-size: clamp(30px, 6vw, 46px);
+  line-height: 1.05;
+  margin: 18px 0 6px;
+}
+#grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 158px), 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+#grid button {
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+}
+#grid .b {
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  width: 100%;
+}
+#grid .b svg {
+  height: 238px;
+  width: auto;
+}
+#grid .t {
+  padding: 10px 14px 14px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+#grid b {
+  display: block;
+  font-size: 19px;
+}
+      </style>
+      <div>
+        <button class="btn w" id="cback">Về màn hình chính</button>
+        <h2>Các nhân vật</h2>
+        <p>Chạm vào từng người để xem họ đổi nét mặt.</p>
+        <div id="grid"></div>
+      </div>
+    </section>
+<!-- PHẦN 4: Giao diện khi đang chơi -->
+    <section id="game" hidden>
+      <style>
+#game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+#view {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  touch-action: none;
+  cursor: grab;
+}
+#view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#actors,
+#pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#actors > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+#pins button {
+  position: absolute;
+  left: -28px;
+  top: -28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  background: var(--sun);
+  font-weight: 900;
+  font-size: 26px;
+  pointer-events: auto;
+  padding: 0;
+}
+#pins button::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  animation: ring 1.5s infinite;
+}
+#pins button.ok {
+  background: var(--teal);
+  color: #fff;
+}
+#pins button.no {
+  background: var(--coral);
+  color: #fff;
+}
+#pins button.ok::after,
+#pins button.no::after {
+  display: none;
+}
+@keyframes ring {
+  from {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+#veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(ellipse at 50% 38%, transparent 32%, rgba(120, 10, 40, 0.72));
+}
+#game.tense #veil {
+  opacity: 1;
+}
+#ice {
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 27, 77, 0.62);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+#game.frozen #ice {
+  opacity: 1;
+}
+#game.frozen svg.p * {
+  animation-play-state: paused !important;
+}
+#hands {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--pb, 0px);
+  height: 0;
+  pointer-events: none;
+  transition: bottom 0.25s;
+}
+#hands svg {
+  position: absolute;
+  bottom: -14px;
+  height: clamp(130px, 24vh, 230px);
+  width: auto;
+  overflow: visible;
+  transition: transform 0.3s;
+}
+#hands .l {
+  left: max(-6px, calc(50% - 420px));
+}
+#hands .r {
+  right: max(-6px, calc(50% - 420px));
+}
+#hands.run .l {
+  animation: pump 0.34s infinite alternate;
+}
+#hands.run .r {
+  animation: pump 0.34s infinite alternate-reverse;
+}
+#hands.walk .l {
+  animation: pump 0.62s infinite alternate ease-in-out;
+}
+#hands.walk .r {
+  animation: pump 0.62s infinite alternate-reverse ease-in-out;
+}
+#hands.stop .r {
+  right: 50%;
+  margin-right: -190px;
+  animation: push 0.35s;
+}
+@keyframes pump {
+  from {
+    transform: translateY(34%);
+  }
+  to {
+    transform: translateY(-4%);
+  }
+}
+@keyframes push {
+  from {
+    transform: translateY(80%) scale(0.8);
+  }
+}
+.side #hands .l {
+  left: 0;
+}
+.side #hands .r {
+  right: 46%;
+}
+.side #hands {
+  bottom: 0;
+}
+#hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+  pointer-events: none;
+}
+#hud > * {
+  pointer-events: auto;
+}
+#stat {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 40px;
+  padding: 3px 16px 3px 3px;
+  flex: 0 1 380px;
+}
+#stat svg {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #8fd8e8;
+  flex: none;
+  overflow: hidden;
+}
+#stat div {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#stat span {
+  display: block;
+  height: 9px;
+  border-radius: 6px;
+  background: var(--lilac);
+  margin-top: 3px;
+  overflow: hidden;
+}
+#stat u {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 6px;
+  background: var(--teal);
+  transition: width 0.6s;
+}
+#stat div:nth-of-type(2) u {
+  background: #ff9d1c;
+}
+#stat div:nth-of-type(3) u {
+  background: #e0489a;
+}
+.pill {
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  background: #fff;
+  font-weight: 700;
+  font-size: 15px;
+}
+.pill.red {
+  background: var(--coral);
+  color: var(--ink);
+}
+.ic {
+  width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.ic svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#bsnd[aria-pressed="false"] .on {
+  display: none;
+}
+#bsnd[aria-pressed="true"] .off {
+  display: none;
+}
+.look {
+  position: absolute;
+  top: calc((100% - var(--pb, 0px)) * 0.84);
+  width: 52px;
+  height: 64px;
+  border: 3px solid var(--ink);
+  background: #fff;
+  border-radius: 16px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.look svg {
+  width: 26px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#lkl {
+  left: 8px;
+}
+#lkr {
+  right: 8px;
+}
+.side #lkr {
+  right: 47%;
+}
+.side .look {
+  top: 68%;
+}
+#panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: auto;
+  width: min(860px, 100%);
+  max-height: 66%;
+  overflow-y: auto;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 900px) {
+  #panel {
+    padding: 20px 24px 26px;
+  }
+}
+.side #panel {
+  left: auto;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  margin: 0;
+  width: 46%;
+  max-height: none;
+  border-radius: 22px 0 0 22px;
+  border: 4px solid var(--ink);
+  border-right: 0;
+  padding-top: 12px;
+}
+.side #hud {
+  right: 46%;
+}
+.side #stat {
+  flex-basis: 100%;
+}
+.side .pill {
+  min-height: 40px;
+}
+#name {
+  display: inline-block;
+  border-radius: 12px;
+  padding: 3px 14px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--sun);
+  margin-bottom: 8px;
+}
+#txt {
+  font-size: 19px;
+  line-height: 1.42;
+  min-height: 2.84em;
+}
+#txt.th {
+  color: var(--dim);
+  font-size: 18px;
+}
+#q {
+  font-weight: 700;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+#acts {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+#acts.c {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  margin-top: 0;
+}
+#acts .o {
+  min-height: 52px;
+  padding: 9px 16px;
+  text-align: left;
+  border: 3px solid var(--ink);
+  border-bottom-width: 6px;
+  border-radius: 16px;
+  background: #fff;
+  line-height: 1.32;
+}
+#acts .o:hover {
+  background: #fff3c4;
+}
+#acts .o:active {
+  background: var(--sun);
+}
+#acts .o:disabled {
+  background: #d6f3ee;
+  opacity: 1;
+}
+#acts .btn {
+  justify-self: end;
+  min-width: 130px;
+}
+#acts .big {
+  justify-self: stretch;
+  min-height: 66px;
+  font-size: 21px;
+  touch-action: none;
+}
+#bar {
+  height: 16px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--lilac);
+}
+#bar u {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--coral);
+  transition: width 0.12s;
+}
+.fb {
+  margin: -16px -16px 12px;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 20px;
+}
+@media (min-width: 900px) {
+  .fb {
+    margin: -20px -24px 14px;
+    padding: 14px 24px;
+  }
+}
+.side .fb {
+  margin-top: -12px;
+}
+.fb.safe {
+  background: #8ee3d6;
+}
+.fb.mid {
+  background: var(--sun);
+}
+.fb.risk {
+  background: #ff9a90;
+}
+.fb.freeze {
+  background: #cdbcf7;
+}
+.shake {
+  animation: sh 0.3s;
+}
+@keyframes sh {
+  25% {
+    transform: translateX(-7px);
+  }
+  75% {
+    transform: translateX(7px);
+  }
+}
+/* nhân vật */
+.p .bl {
+  animation: bl 4.2s infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 55%;
+}
+@keyframes bl {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+.p .br {
+  animation: br 3s infinite ease-in-out;
+}
+@keyframes br {
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+.p .m2 {
+  display: none;
+}
+.p.talk .m1 {
+  animation: t1 0.28s infinite steps(1);
+}
+.p.talk .m2 {
+  display: block;
+  animation: t2 0.28s infinite steps(1);
+}
+@keyframes t1 {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes t2 {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+      </style>
+      <div id="view">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <div id="actors" aria-hidden="true"></div>
+        <div id="veil"></div>
+        <div id="ice"></div>
+      </div>
+      <div id="hands" aria-hidden="true"></div>
+      <div id="pins"></div>
+      <button class="look" id="lkl" aria-label="Nhìn sang trái" hidden>
+        <svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" /></svg>
+      </button>
+      <button class="look" id="lkr" aria-label="Nhìn sang phải" hidden>
+        <svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" /></svg>
+      </button>
+      <div id="hud">
+        <div id="stat">
+          <svg></svg>
+          <div>
+            An toàn<span><u></u></span>
+          </div>
+          <div>
+            Tự tin<span><u></u></span>
+          </div>
+          <div>
+            Kết nối<span><u></u></span>
+          </div>
+        </div>
+        <button class="pill" data-help>Cần giúp đỡ</button
+        ><button class="pill red" id="bexit">Thoát nhanh</button>
+        <button class="pill ic" id="bsnd" aria-label="Âm thanh" aria-pressed="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9v6h4l5 4V5L8 9z" />
+            <path class="on" d="M17 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12" />
+            <path class="off" d="m17 9 5 6m0-6-5 6" />
+          </svg>
+        </button>
+        <button class="pill ic" id="bmenu" aria-label="Về màn hình chính">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5" /></svg>
+        </button>
+      </div>
+      <div id="panel">
+        <div id="body"></div>
+        <div id="acts"></div>
+      </div>
+      <div class="sr" id="live" aria-live="polite"></div>
+    </section>
+<!-- PHẦN 5: Trang tổng kết sau mỗi màn -->
+    <section id="end" hidden>
+      <style>
+#end {
+  min-height: 100%;
+  background: #fff;
+}
+#eh {
+  background: var(--sun);
+  padding: 26px 16px 0;
+  overflow: hidden;
+}
+#eh > div {
+  max-width: 1040px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 240px);
+  gap: 16px;
+  align-items: end;
+}
+#eh h2 {
+  font-size: clamp(32px, 6.5vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 4px 0 12px;
+}
+#eh p {
+  max-width: 56ch;
+  font-size: 18px;
+}
+#eh .hero {
+  height: clamp(190px, 34vw, 290px);
+  overflow: hidden;
+}
+#eh .hero svg {
+  width: 100%;
+  height: auto;
+}
+#em {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 18px 0 26px;
+}
+#em b {
+  display: block;
+  font-size: 34px;
+  line-height: 1.1;
+}
+#eb {
+  max-width: 1040px;
+  margin: auto;
+  padding: 30px 16px 50px;
+  display: grid;
+  gap: 36px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+}
+#eb h3 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+#eb ol,
+#eb ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+#eb li {
+  line-height: 1.42;
+}
+#pick li {
+  border-radius: 16px;
+  padding: 12px 16px;
+  background: #d6f3ee;
+}
+#pick li.mid {
+  background: #fff0b8;
+}
+#pick li.risk {
+  background: #ffd9d4;
+}
+#pick li.freeze {
+  background: var(--lilac);
+}
+#pick b {
+  display: block;
+  font-size: 15px;
+}
+#pick span {
+  display: block;
+  margin-top: 4px;
+  color: #44356a;
+  font-size: 16px;
+}
+#five {
+  counter-reset: a;
+}
+#five li {
+  counter-increment: a;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: start;
+}
+#five li::before {
+  content: counter(a);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--coral);
+}
+#ask3 {
+  background: var(--plum);
+  color: #fff;
+  border-radius: 24px;
+  padding: 22px 20px;
+}
+#ask3 li + li {
+  border-top: 2px solid #6a54a0;
+  padding-top: 12px;
+}
+#ebtn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-content: start;
+}
+@media (max-width: 480px) {
+  #eh > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #eh .hero {
+    height: 170px;
+    width: 190px;
+    justify-self: center;
+  }
+}
+      </style>
+      <div id="eh">
+        <div>
+          <div>
+            <p id="el"></p>
+            <h2 id="et"></h2>
+            <p id="ex"></p>
+            <div id="em"></div>
+          </div>
+          <div class="hero" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="eb">
+        <div>
+          <h3>Lựa chọn của em</h3>
+          <ul id="pick"></ul>
+        </div>
+        <div>
+          <h3>5 điều cần nhớ</h3>
+          <ol id="five"></ol>
+        </div>
+        <div id="ask3">
+          <h3>Cùng thảo luận trong lớp</h3>
+          <ul></ul>
+        </div>
+        <div id="ebtn">
+          <button class="btn" id="eagain">Chơi lại màn này</button
+          ><button class="btn" id="eother"></button
+          ><button class="btn w" id="ehome">Về màn hình chính</button
+          ><button class="btn w" data-help>Cần giúp đỡ</button>
+        </div>
+      </div>
+    </section>
+<!-- PHẦN 6: Bảng Cần giúp đỡ và trang Thoát nhanh -->
+    <dialog id="help" aria-labelledby="hh">
+      <style>
+#help {
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 22px 20px;
+  width: min(480px, calc(100% - 28px));
+  color: var(--ink);
+}
+#help::backdrop {
+  background: rgba(43, 27, 77, 0.7);
+}
+#help h2 {
+  font-size: 28px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+#help a {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  background: #8ee3d6;
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  line-height: 1.35;
+}
+#help a + a {
+  background: #ffd9d4;
+}
+#help a b {
+  font-size: 42px;
+  line-height: 1;
+  flex: none;
+}
+#help p {
+  margin-top: 12px;
+}
+#help .btn {
+  margin-top: 18px;
+  width: 100%;
+}
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #fff;
+  overflow: auto;
+  padding: 20px 16px;
+  color: #222;
+}
+#cover div {
+  max-width: 760px;
+  margin: auto;
+}
+#cover h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+#cover ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 18px;
+}
+#cover button {
+  border: 0;
+  background: none;
+  color: #667;
+  text-decoration: underline;
+  min-height: 44px;
+  padding: 0;
+}
+      </style>
+      <h2 id="hh">Em không phải chịu một mình</h2>
+      <a href="tel:111"
+        ><b>111</b
+        ><span>Tổng đài quốc gia bảo vệ trẻ em. Miễn phí, gọi được cả ngày lẫn đêm.</span></a
+      >
+      <a href="tel:113"><b>113</b><span>Công an, khi em đang gặp nguy hiểm ngay lúc này.</span></a>
+      <p>
+        Em cũng có thể kể với bố mẹ, ông bà, thầy cô hoặc phòng tư vấn tâm lý của trường. Nếu người
+        đầu tiên chưa giúp được, hãy kể với người tiếp theo.
+      </p>
+      <p>
+        <strong>Chuyện xảy ra không phải lỗi của em. Kể ra lúc nào cũng không muộn.</strong>
+      </p>
+      <button class="btn" id="hx">Đóng</button>
+    </dialog>
+    <div id="cover" hidden>
+      <div>
+        <h2>Ôn tập Toán: bảng cửu chương</h2>
+        <ul></ul>
+        <button id="cvb">Quay lại</button>
+      </div>
+    </div>
+    <script>
+{
+  const $ = (s) => document.querySelector(s),
+    $$ = (s) => [...document.querySelectorAll(s)];
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)),
+    INK = "#2b1b4d";
+  const calm = matchMedia("(prefers-reduced-motion:reduce)");
+  let uid = 0;
+/* PHẦN 7: Vẽ nhân vật hoạt hình */
+  const SK = "#f7c9a0",
+    SK2 = "#efb88b",
+    SK3 = "#e5a878";
+  const C = {
+    nam: {
+      n: "Minh",
+      d: "Nhân vật chính (nam). Em nhìn mọi thứ qua mắt bạn ấy.",
+      bg: "#8fd8e8",
+      sk: SK2,
+      hair: "#2a2036",
+      hs: "tousle",
+      b: "uni",
+      m: 1.52,
+      f: "happy",
+    },
+    nu: {
+      n: "Vy",
+      d: "Nhân vật chính (nữ). Em nhìn mọi thứ qua mắt bạn ấy.",
+      bg: "#ffc6b8",
+      sk: SK,
+      hair: "#3b2230",
+      hs: "pony",
+      b: "uni",
+      m: 1.5,
+      f: "happy",
+      girl: 1,
+    },
+    man: {
+      n: "Người lạ",
+      d: "Gọn gàng, hay cười, trông như bao người khác. Vì thế đừng đoán người tốt xấu qua vẻ ngoài.",
+      bg: "#b9c4e6",
+      sk: SK2,
+      hair: "#30283a",
+      hs: "side",
+      b: "polo",
+      top: "#1f9a94",
+      bot: "#b39a78",
+      m: 1.73,
+      f: "happy",
+      ad: 1,
+      tag: "#c9d2ee",
+    },
+    hanh: {
+      n: "Cô Hạnh",
+      d: "Chủ tiệm tạp hóa cuối đường. Luôn sẵn lòng giúp.",
+      bg: "#ffe08a",
+      sk: SK3,
+      hair: "#35252b",
+      hs: "bun",
+      b: "apron",
+      top: "#e8629a",
+      bot: "#e8629a",
+      m: 1.58,
+      f: "happy",
+      ad: 1,
+      girl: 1,
+      tag: "#ffb3d2",
+    },
+    me: {
+      n: "Mẹ",
+      d: "Người em có thể kể mọi chuyện.",
+      bg: "#c8efc9",
+      sk: SK,
+      hair: "#40272c",
+      hs: "bob",
+      b: "polo",
+      top: "#ff8a5c",
+      bot: "#3b3a63",
+      m: 1.6,
+      f: "happy",
+      ad: 1,
+      girl: 1,
+      tag: "#ffc3a8",
+    },
+    bao: {
+      n: "Bảo",
+      d: "Thích tỏ ra ngầu và hay thách đố. Bạn ấy cũng có thể thay đổi.",
+      bg: "#ffb56b",
+      sk: SK,
+      hair: "#231b2c",
+      hs: "spike",
+      b: "uni",
+      m: 1.6,
+      f: "sly",
+      tag: "#ffc88c",
+    },
+    trang: {
+      n: "Trang",
+      d: "Hay hùa theo nhóm vì sợ bị ra rìa.",
+      bg: "#d8c4ff",
+      sk: SK,
+      hair: "#4a2b25",
+      hs: "braid",
+      b: "uni",
+      m: 1.52,
+      f: "happy",
+      girl: 1,
+      tag: "#dccbff",
+    },
+    duy: {
+      n: "Duy",
+      d: "Ít nói. Không thoải mái nhưng chưa biết từ chối thế nào.",
+      bg: "#a9e4c4",
+      sk: SK3,
+      hair: "#2d2331",
+      hs: "bowl",
+      b: "uni",
+      m: 1.48,
+      f: "worried",
+      gl: 1,
+      tag: "#a9e4c4",
+    },
+    ha: {
+      n: "Hà",
+      d: "Thích đọc sách trong giờ ra chơi.",
+      bg: "#ffd0e0",
+      sk: SK,
+      hair: "#2c2230",
+      hs: "low",
+      b: "uni",
+      m: 1.5,
+      f: "happy",
+      girl: 1,
+      tag: "#ffd0e0",
+    },
+    lan: {
+      n: "Cô Lan",
+      d: "Giáo viên chủ nhiệm. Lắng nghe và không trách mắng.",
+      bg: "#bfe3ff",
+      sk: SK,
+      hair: "#2f2029",
+      hs: "long",
+      b: "aodai",
+      top: "#7fb8f0",
+      m: 1.64,
+      f: "happy",
+      ad: 1,
+      girl: 1,
+      tag: "#bfe0ff",
+    },
+  };
+  const st = (w = 4) =>
+    `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  const HAIR = {
+    tousle: [
+      "",
+      (h) =>
+        `<path d="M60 112C48 62 84 30 118 38c6-10 20-12 30-6-3 4-4 7-3 10 30 8 43 38 35 70-4-12-9-20-18-27-8 8-22 9-33 1-9 10-26 12-38 3-12 5-24 12-31 23Z" fill="${h}" ${st()}/><path d="M84 62c10-10 24-14 38-12" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="6" stroke-linecap="round"/>`,
+    ],
+    pony: [
+      (h) =>
+        `<path d="M160 60c42-14 62 30 48 74-4 14-10 22-6 34-22-4-34-22-32-48 1-18-2-34-10-60Z" fill="${h}" ${st()}/>`,
+      (h) =>
+        `<path d="M60 116C46 60 84 34 122 36c42 0 66 30 56 80-6-16-14-28-28-36-22 16-52 18-76 12-6 6-11 14-14 24Z" fill="${h}" ${st()}/><path d="M82 62c12-11 28-14 42-12" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="6" stroke-linecap="round"/><path d="m164 58 26-16 2 26ZM164 58l-8-26 24 6Z" fill="#ff6257" ${st(3.5)}/><circle cx="166" cy="56" r="7" fill="#ff8f86" ${st(3)}/>`,
+    ],
+    side: [
+      "",
+      (h) =>
+        `<path d="M62 106C54 60 88 38 122 42c40-4 64 22 56 66-5-12-6-22-14-30-26 4-56 0-78-12-8 10-17 24-24 40Z" fill="${h}" ${st()}/><path d="M96 58c14-6 30-7 44-3" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>`,
+    ],
+    bun: [
+      (h) =>
+        `<circle cx="120" cy="30" r="23" fill="${h}" ${st()}/><path d="M60 90c-8 30 0 46 10 52h100c10-6 18-22 10-52Z" fill="${h}" ${st()}/>`,
+      (h) =>
+        `<path d="M60 112C50 62 84 40 120 40s70 22 60 72c-6-20-26-36-54-44-24 8-56 22-66 44Z" fill="${h}" ${st()}/><path d="M102 20c6-5 14-7 22-5" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>`,
+    ],
+    bob: [
+      (h) =>
+        `<path d="M54 104C44 36 196 36 186 104l6 62c-16 16-36 14-44 8H92c-8 6-28 8-44-8Z" fill="${h}" ${st()}/>`,
+      (h) =>
+        `<path d="M58 118C48 60 86 36 122 38c42 0 68 28 60 80-10-12-16-24-20-38-30 6-60-2-76-12-6 18-16 36-28 50Z" fill="${h}" ${st()}/><path d="M92 56c14-8 32-9 48-3" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="6" stroke-linecap="round"/>`,
+    ],
+    spike: [
+      "",
+      (h) =>
+        `<path d="M62 108C52 84 58 66 68 58l-10-14 24 2-2-20 24 12 10-22 16 20 20-14 2 22 24-6-8 20c14 12 18 30 10 50-4-12-8-20-14-26-14 4-30 2-42-6-14 10-32 12-46 6-6 6-10 14-14 26Z" fill="${h}" ${st()}/><path d="M86 58c12-7 26-8 38-5" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>`,
+    ],
+    braid: [
+      (h) =>
+        [52, 188]
+          .map(
+            (x, i) =>
+              `<path d="M${x} 140c-14 10-14 28-2 34-10 10-8 24 2 28-6 10-2 20 4 26 8-6 12-16 6-26 10-6 10-20 0-28 10-10 8-26-2-34Z" fill="${h}" ${st()}/><circle cx="${x + 2}" cy="206" r="7" fill="#ffcf33" ${st(3)}/>`,
+          )
+          .join("") + `<path d="M58 90h124l6 58c-20 14-116 14-136 0Z" fill="${h}" ${st()}/>`,
+      (h) =>
+        `<path d="M56 124C44 60 84 34 120 34s76 26 64 90c-8-8-12-18-14-32-16 6-84 6-100 0-2 14-6 24-14 32Z" fill="${h}" ${st()}/><path d="M98 92V72M122 94V70M146 92V72" stroke="${INK}" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><path d="m156 62 18 8-6 12-18-8Z" fill="#ff8fc0" ${st(3)}/>`,
+    ],
+    bowl: [
+      "",
+      (h) =>
+        `<path d="M54 126C42 58 82 34 120 34s78 24 66 92c-8 2-14-2-16-8 0-10-2-18-4-26-26 8-66 8-92 0-2 8-4 16-4 26-2 6-8 10-16 8Z" fill="${h}" ${st()}/><path d="M82 58c14-10 32-13 48-10" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="6" stroke-linecap="round"/>`,
+    ],
+    long: [
+      (h) =>
+        `<path d="M54 104C44 34 196 34 186 104c0 50 12 96 6 158-14 12-34 8-42 0H90c-8 8-28 12-42 0-6-62 6-108 6-158Z" fill="${h}" ${st()}/>`,
+      (h) =>
+        `<path d="M58 122C46 60 86 36 120 36s74 24 62 86c-14-12-36-30-58-56-20 26-48 44-66 56Z" fill="${h}" ${st()}/><path d="M84 62c8-8 18-12 28-13" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="6" stroke-linecap="round"/>`,
+    ],
+    low: [
+      (h) =>
+        `<path d="M58 96h124c8 40 26 60 18 104-14 0-30-10-34-34H74c-14-10-20-40-16-70Z" fill="${h}" ${st()}/>`,
+      (h) =>
+        `<path d="M58 118C46 60 86 36 120 36s74 24 62 82c-8-10-12-20-14-34-18 10-34 8-44-2-18 14-40 14-54 8-2 16-6 28-12 28Z" fill="${h}" ${st()}/><path d="M56 74C70 40 170 40 184 74" fill="none" stroke="#12a99b" stroke-width="9" stroke-linecap="round"/>`,
+    ],
+  };
+  /* nét mặt: [mày trái, mày phải, miệng, miệng nói, mí, liếc] */
+  const talkO =
+    '<ellipse cx="120" cy="149" rx="11" ry="9" fill="#7c2338" ' +
+    st(3.4) +
+    '/><path d="M112 153q8-5 16 0-2 5-8 5t-8-5Z" fill="#ff8f98"/>';
+  const line = (d) => `<path d="${d}" fill="none" ${st(4)}/>`;
+  const FACE = {
+    happy: [
+      "M84 90q13-9 25-3",
+      "M131 87q12-6 25 3",
+      '<path d="M102 143q18 5 36 0-3 19-18 19t-18-19Z" fill="#7c2338" ' +
+        st(3.4) +
+        '/><path d="M105 145q15 4 30 0l-1 5q-14 3-28 0Z" fill="#fff"/>',
+      0,
+      0,
+    ],
+    neutral: ["M85 92q12-5 23-2", "M132 90q11-3 23 2", line("M108 149q12 4 24 0"), 0, 0],
+    worried: [
+      "M85 95q10-10 24-11",
+      "M131 84q14 1 24 11",
+      line("M106 153q7-8 14-3t14-3"),
+      0,
+      3,
+    ],
+    sad: ["M86 97q9-10 23-11", "M131 86q14 1 23 11", line("M107 155q13-11 26 0"), 0, 4],
+    angry: ["M85 83q13 2 25 12", "M130 95q12-10 25-12", line("M106 153q14-9 28 0"), 5, 0],
+    sly: ["M85 92q12-4 24 1", "M131 86q12-9 25-1", line("M105 148q14 8 30-4"), 7, 0],
+    shock: [
+      "M85 82q12-9 24-6",
+      "M131 76q12-3 24 6",
+      '<ellipse cx="120" cy="152" rx="10" ry="13" fill="#7c2338" ' + st(3.4) + "/>",
+      0,
+      0,
+      1,
+    ],
+    brave: ["M85 88q12-1 24 5", "M131 93q12-6 24-5", line("M106 148q14 7 28 0"), 0, 0],
+  };
+  function face(k, c) {
+    const f = FACE[k] || FACE.happy,
+      big = f[5],
+      r = big ? 8 : 9.5,
+      sy = c.ad ? 13 : 16;
+    const eye = (x) =>
+      `<g class="bl"><ellipse cx="${x}" cy="117" rx="${c.ad ? 11 : 13}" ry="${big ? sy + 2 : sy}" fill="#fff" ${st(3.4)}/><circle cx="${x + (x < 120 ? 1.5 : -1.5)}" cy="${119 + f[4] * 0.6}" r="${r}" fill="#4a2b1d"/><circle cx="${x + (x < 120 ? 1.5 : -1.5)}" cy="${119 + f[4] * 0.6}" r="${r * 0.55}" fill="#150d1c"/><circle cx="${x + 4}" cy="${114 + f[4] * 0.6}" r="3.4" fill="#fff"/>${f[3] ? `<path d="M${x - 14} ${100}h28v${f[3] + 5}q-14 -3-28 0Z" fill="${c.sk}"/><path d="M${x - 12} ${106 + f[3]}q12-4 24 0" fill="none" ${st(3.6)}/>` : ""}${c.girl ? `<path d="M${x + (x < 120 ? -11 : 11)} 108l${x < 120 ? -7 : 7}-5" ${st(3.6)}/>` : ""}</g>`;
+    return `${eye(97)}${eye(143)}<path d="${f[0]}M0 0" fill="none" ${st(5)}/><path d="${f[1]}" fill="none" ${st(5)}/><path d="M118 128q5 5 0 8" fill="none" stroke="${INK}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/><ellipse cx="82" cy="138" rx="9" ry="5.5" fill="#ff7a6e" opacity=".42"/><ellipse cx="158" cy="138" rx="9" ry="5.5" fill="#ff7a6e" opacity=".42"/><g class="m1">${f[2]}</g><g class="m2">${talkO}</g>${c.gl ? `<g fill="#dff6ff" fill-opacity=".1" ${st(4)}><circle cx="96" cy="118" r="20"/><circle cx="144" cy="118" r="20"/><path d="M116 116q4-4 8 0" fill="none"/></g>` : ""}`;
+  }
+  /* tư thế: khuỷu và bàn tay của tay trái, tay phải */
+  const POSE = {
+    idle: [
+      [62, 244],
+      [68, 292],
+      [178, 244],
+      [172, 292],
+    ],
+    wave: [
+      [62, 244],
+      [68, 292],
+      [200, 196],
+      [206, 140],
+    ],
+    gift: [[64, 246], [98, 268], [176, 246], [142, 268], "gift"],
+    phone: [[62, 244], [70, 290], [178, 250], [140, 234], "phone"],
+    hips: [
+      [44, 236],
+      [80, 268],
+      [196, 236],
+      [160, 268],
+    ],
+    cross: [
+      [62, 246],
+      [136, 238],
+      [178, 246],
+      [104, 248],
+    ],
+    shy: [
+      [62, 246],
+      [134, 250],
+      [176, 240],
+      [170, 290],
+    ],
+    block: [
+      [30, 206],
+      [-8, 196],
+      [210, 206],
+      [248, 196],
+    ],
+    up: [
+      [48, 214],
+      [42, 160],
+      [192, 214],
+      [198, 160],
+    ],
+    open: [
+      [52, 240],
+      [34, 268],
+      [188, 240],
+      [206, 268],
+    ],
+    book: [[64, 250], [100, 250], [176, 250], [140, 250], "book"],
+  };
+  function arm(sh, el, ha, sk, col, long) {
+    const p = `M${sh}L${el}L${ha}`,
+      m = long
+        ? `L${el}L${ha[0] + (el[0] - ha[0]) * 0.75} ${ha[1] + (el[1] - ha[1]) * 0.75}`
+        : `L${sh[0] + (el[0] - sh[0]) * 0.62} ${sh[1] + (el[1] - sh[1]) * 0.62}`;
+    const s = (d, w, c) =>
+      `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return (
+      s(p, 29, INK) +
+      s(p, 21, sk) +
+      `<circle cx="${ha[0]}" cy="${ha[1]}" r="14" fill="${sk}" ${st()}/>` +
+      s(`M${sh}${m}`, 37, INK) +
+      s(`M${sh}${m}`, 29, col)
+    );
+  }
+  function body(c, pose) {
+    const P = POSE[pose] || POSE.idle,
+      w = c.ad ? (c.girl ? 4 : 9) : 0,
+      id = "c" + ++uid,
+      up = c.b == "uni" ? "#fff" : c.top,
+      sh = c.b == "uni" ? "#dcdff0" : "rgba(43,27,77,.2)";
+    const torso = `M${84 - w} 186q36-14 ${72 + 2 * w} 0l${8} 116q-44 12-${88 + 2 * w} 0Z`;
+    const pants = c.b == "uni" ? "#33427f" : c.b == "aodai" ? "#fff" : c.bot;
+    let s = `<path d="M${77 - w} 294 76 446h38l6-108 6 108h38l${-1 + w}-152Z" fill="${pants}" ${st()}/><path d="M126 342l8 104h30l${-1 + w}-152-18 2Z" fill="${INK}" opacity=".14"/>`;
+    const shoe = c.b == "uni" ? "#fff" : c.girl ? "#e8566f" : "#5a3d33";
+    s += `<path d="M70 466q-3-22 20-22h24v22ZM170 466q3-22-20-22h-24v22Z" fill="${shoe}" ${st()}/><path d="M68 466h48M124 466h48" ${st(6)}/>`;
+    if (c.b == "aodai")
+      s += `<path d="M82 290q-8 80-16 138 54 14 108 0-8-58-16-138Z" fill="${up}" ${st()}/><path d="M126 296q20 0 32-6 8 80 16 138-16 5-34 6Z" fill="${INK}" opacity=".13"/><path d="M92 410q10-14 6-30m30 36q-8-16 2-30m22 22q-8-10-2-24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+    s += `<g class="br"><clipPath id="${id}"><path d="${torso}"/></clipPath><path d="${torso}" fill="${up}" ${st()}/><path clip-path="url(#${id})" d="M136 170h60v150h-50q10-70-10-150Z" fill="${sh}"/>`;
+    s += `<path d="M106 160h28v24q-14 12-28 0Z" fill="${c.sk}" ${st()}/><path d="M108 166h24v10q-12 9-24-2Z" fill="${INK}" opacity=".2"/>`;
+    if (c.b == "uni")
+      s += `<path d="M100 178l20 20 20-20 8 10-24 24h-8L92 188Z" fill="#fff" ${st()}/><path d="M96 186q24 18 48 0l4 8-22 16 12 40-14-6-4-26-8 28-14 2 14-40-20-14Z" fill="#e8332f" ${st(3.4)}/><path d="M112 206h16v12h-16Z" fill="#c21f26" ${st(3)}/><rect x="138" y="222" width="20" height="4" fill="#33427f"/>`;
+    if (c.b == "polo")
+      s += `<path d="M98 178l22 18 22-18 6 12-22 16h-12L92 190Z" fill="${up}" ${st()}/><path d="M120 200v34" ${st(3.4)}/><circle cx="127" cy="212" r="2.6" fill="#fff"/><circle cx="127" cy="225" r="2.6" fill="#fff"/>`;
+    if (c.b == "apron")
+      s += `<g fill="#ffd1e4"><circle cx="90" cy="206" r="5"/><circle cx="152" cy="204" r="5"/><circle cx="84" cy="240" r="5"/><circle cx="158" cy="246" r="5"/></g><path d="M98 212h44l6 34 12 74H80l12-74Z" fill="#fff3d1" ${st()}/><path d="M98 212l-6-30M142 212l6-30" ${st(4)} fill="none"/><path d="M102 262h36v24q-18 10-36 0Z" fill="#ffcf33" ${st(3.4)}/>`;
+    if (c.b == "aodai")
+      s += `<path d="M102 170h36v14q-18 10-36 0Z" fill="${up}" ${st()}/><path d="M130 184q18 12 22 34" fill="none" ${st(3)}/><g fill="#fff"><circle cx="98" cy="232" r="6"/><circle cx="106" cy="240" r="5"/><circle cx="96" cy="244" r="5"/></g>`;
+    const long = c.b == "aodai",
+      a = arm([86 - w, 200], P[0], P[1], c.sk, up, long),
+      b = arm([154 + w, 200], P[2], P[3], c.sk, up, long);
+    const prop =
+      {
+        gift: `<g ${st()}><rect x="88" y="222" width="64" height="50" rx="4" fill="#ff7d72"/><rect x="82" y="212" width="76" height="18" rx="4" fill="#ff9d94"/><path d="M114 212h12v60h-12Z" fill="#ffcf33"/><path d="M120 212c-26-6-24-26-8-22 6 2 8 12 8 22Zm0 0c26-6 24-26 8-22-6 2-8 12-8 22Z" fill="#ffcf33"/></g>`,
+        phone: `<rect x="116" y="196" width="36" height="62" rx="7" fill="#3a2f58" ${st()}/><circle cx="126" cy="208" r="4.5" fill="#9fd9ef"/>`,
+        book: `<path d="M80 222q20-10 40 2 20-12 40-2v44q-20-8-40 4-20-12-40-4Z" fill="#12a99b" ${st()}/><path d="M120 224v46" ${st(3.4)}/>`,
+      }[P[4]] || "";
+    return (
+      s +
+      a +
+      (P[4] ? prop + b : b) +
+      (P[4] && P[4] != "phone"
+        ? `<circle cx="${P[1][0]}" cy="${P[1][1]}" r="13" fill="${c.sk}" ${st()}/>`
+        : "") +
+      "</g>"
+    );
+  }
+  function head(c, f) {
+    const h = HAIR[c.hs];
+    return `<path d="M66 106C64 58 176 58 174 106c0 42-22 66-54 66s-54-24-54-66Z" fill="${c.sk}" ${st()}/><path d="M150 72c26 14 26 40 20 58-6 24-24 40-46 42 34-24 38-62 26-100Z" fill="${INK}" opacity=".08"/><ellipse cx="62" cy="120" rx="9" ry="12" fill="${c.sk}" ${st()}/><ellipse cx="178" cy="120" rx="9" ry="12" fill="${c.sk}" ${st()}/><g class="f">${face(f, c)}</g>${h[1](c.hair)}`;
+  }
+  const HX = (c) => (c.ad ? "translate(120 172) scale(.86) translate(-120 -172)" : "");
+  function person(id, f, pose, bust) {
+    const c = C[id];
+    f = f || c.f;
+    return `<svg class="p" viewBox="${bust ? "42 20 156 168" : "0 0 240 480"}">${`<g class="br"><g class="hb" transform="${HX(c)}">${c.hs && HAIR[c.hs][0] ? HAIR[c.hs][0](c.hair) : ""}</g></g>`}<g class="bd">${body(c, pose)}</g><g class="br"><g transform="${HX(c)}">${head(c, f)}</g></g></svg>`;
+  }
+/* PHẦN 8: Vẽ con đường và lớp học theo góc nhìn thứ nhất */
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)),
+    cache = {};
+  const mix = (a, b, t) => {
+    const k = a + b + ((t * 24) | 0);
+    return (
+      cache[k] ||
+      (cache[k] = (() => {
+        const x = hex(a),
+          y = hex(b),
+          q = ((t * 24) | 0) / 24;
+        return `rgb(${x.map((v, i) => (v + (y[i] - v) * q) | 0)})`;
+      })())
+    );
+  };
+  const toCam = (G, p) => {
+    const dx = p[0] - G.cam.x,
+      dz = p[2] - G.cam.z,
+      c = Math.cos(G.cam.yaw),
+      s = Math.sin(G.cam.yaw);
+    return [dx * c - dz * s, p[1] - G.cam.y, dx * s + dz * c];
+  };
+  const scr = (G, q) => [G.cx + (G.f * q[0]) / q[2], G.hy - (G.f * q[1]) / q[2]];
+  const NEAR = 0.12;
+  function poly(G, pts, fill, flat) {
+    let q = pts.map((p) => toCam(G, p)),
+      o = [],
+      zm = 0;
+    for (let i = 0; i < q.length; i++) {
+      const a = q[i],
+        b = q[(i + 1) % q.length],
+        ia = a[2] > NEAR,
+        ib = b[2] > NEAR;
+      zm += Math.max(a[2], 0);
+      if (ia) o.push(a);
+      if (ia !== ib) {
+        const t = (NEAR - a[2]) / (b[2] - a[2]);
+        o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, NEAR]);
+      }
+    }
+    if (o.length < 3) return;
+    const c = G.c;
+    c.beginPath();
+    o.forEach((p, i) => {
+      const s = scr(G, p);
+      i ? c.lineTo(...s) : c.moveTo(...s);
+    });
+    c.closePath();
+    c.fillStyle =
+      !flat && G.haze && fill[0] == "#"
+        ? mix(fill, G.haze, clamp((zm / q.length - 8) / 80, 0, 0.55))
+        : fill;
+    c.fill();
+  }
+  const pl = (G, o, u) => ({
+    r: (a, b, c, d, f) =>
+      poly(
+        G,
+        [
+          [a, b],
+          [c, b],
+          [c, d],
+          [a, d],
+        ].map(([s, v]) => [o[0] + u[0] * s, o[1] + v, o[2] + u[1] * s]),
+        f,
+      ),
+    g: (P, f) =>
+      poly(
+        G,
+        P.map(([s, v]) => [o[0] + u[0] * s, o[1] + v, o[2] + u[1] * s]),
+        f,
+      ),
+    t(s, v, h, txt, f) {
+      const q = toCam(G, [o[0] + u[0] * s, o[1] + v, o[2] + u[1] * s]),
+        k = toCam(G, [o[0] + u[0] * (s + 0.5), o[1] + v, o[2] + u[1] * (s + 0.5)]);
+      if (q[2] < 0.5 || k[2] < 0.5) return;
+      const a = scr(G, q),
+        b = scr(G, k),
+        px = G.f / q[2],
+        c = G.c;
+      c.save();
+      c.transform((b[0] - a[0]) / 50, (b[1] - a[1]) / 50, 0, px / 100, a[0], a[1]);
+      c.font = `bold ${h * 100}px Arial,"Liberation Sans",sans-serif`;
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillStyle = f;
+      c.fillText(txt, 0, 0);
+      c.restore();
+    },
+  });
+  function ball(G, x, y, z, r, f, sq = 1) {
+    const q = toCam(G, [x, y, z]);
+    if (q[2] < 0.3) return;
+    const s = scr(G, q),
+      R = (r * G.f) / q[2],
+      c = G.c;
+    c.beginPath();
+    c.ellipse(s[0], s[1], R, R * sq, 0, 0, 7);
+    c.fillStyle = G.haze && f[0] == "#" ? mix(f, G.haze, clamp((q[2] - 8) / 80, 0, 0.55)) : f;
+    c.fill();
+  }
+  function glow(G, x, y, z, r, rgb, a) {
+    const q = toCam(G, [x, y, z]);
+    if (q[2] < 0.3) return;
+    const s = scr(G, q),
+      R = (r * G.f) / q[2],
+      c = G.c,
+      g = c.createRadialGradient(...s, 0, ...s, R);
+    g.addColorStop(0, `rgba(${rgb},${a})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    c.fillStyle = g;
+    c.fillRect(s[0] - R, s[1] - R, 2 * R, 2 * R);
+  }
+  function box(G, x0, x1, y0, y1, z0, z1, f, sd, tp) {
+    const e = G.cam;
+    if (e.y > y1)
+      poly(
+        G,
+        [
+          [x0, y1, z0],
+          [x1, y1, z0],
+          [x1, y1, z1],
+          [x0, y1, z1],
+        ],
+        tp || f,
+      );
+    if (e.y < y0)
+      poly(
+        G,
+        [
+          [x0, y0, z0],
+          [x1, y0, z0],
+          [x1, y0, z1],
+          [x0, y0, z1],
+        ],
+        sd,
+      );
+    if (e.x < x0)
+      poly(
+        G,
+        [
+          [x0, y0, z0],
+          [x0, y0, z1],
+          [x0, y1, z1],
+          [x0, y1, z0],
+        ],
+        sd,
+      );
+    if (e.x > x1)
+      poly(
+        G,
+        [
+          [x1, y0, z0],
+          [x1, y0, z1],
+          [x1, y1, z1],
+          [x1, y1, z0],
+        ],
+        sd,
+      );
+    if (e.z < z0)
+      poly(
+        G,
+        [
+          [x0, y0, z0],
+          [x1, y0, z0],
+          [x1, y1, z0],
+          [x0, y1, z0],
+        ],
+        f,
+      );
+  }
+  function house(G, s, z0, w, o) {
+    const x = s * 3.5,
+      h = o.h || 6.2,
+      a = pl(G, [x, 0, z0], [0, 1]),
+      b = pl(G, [x, 0, z0], [s, 0]),
+      win = o.lit ? "#ffe391" : "#4b4674",
+      fr = o.fr || "#fff1dc";
+    b.r(0, 0, 6, h, o.d);
+    a.r(0, 0, w, h, o.c);
+    /* mặt hồi nhìn về phía người đi */
+    b.r(1.2, 1.2, 2.5, 2.7, fr);
+    b.r(1.3, 1.3, 2.4, 2.6, win);
+    b.r(1.82, 1.3, 1.88, 2.6, fr);
+    b.r(1.2, 4, 2.5, 5.3, fr);
+    b.r(1.3, 4.1, 2.4, 5.2, win);
+    b.r(1.82, 4.1, 1.88, 5.2, fr);
+    b.r(0, 0, 6, 0.5, o.k);
+    a.r(0, 0, w, 0.5, o.k);
+    /* cửa và cửa sổ mặt đường */
+    a.r(0.5, 0, 2.5, 2.6, fr);
+    a.r(0.6, 0, 2.4, 2.5, o.lit ? "#ffd36b" : o.door || "#7d4f43");
+    if (!o.lit) for (let i = 1; i < 6; i++) a.r(0.6, i * 0.42, 2.4, i * 0.42 + 0.05, INK);
+    else {
+      a.r(1.45, 0, 1.55, 2.5, fr);
+      a.r(0.6, 1.6, 2.4, 1.68, fr);
+    }
+    a.r(w - 1.8, 1, w - 0.6, 2.4, fr);
+    a.r(w - 1.7, 1.1, w - 0.7, 2.3, win);
+    a.r(w - 1.22, 1.1, w - 1.17, 2.3, fr);
+    a.r(0.5, 3.5, 2.1, 5.3, fr);
+    a.r(0.6, 3.5, 2, 5.2, win);
+    a.r(w - 1.8, 4, w - 0.6, 5.3, fr);
+    a.r(w - 1.7, 4.1, w - 0.7, 5.2, win);
+    /* ban công */
+    const x1 = s < 0 ? x : x - 0.9,
+      x2 = s < 0 ? x + 0.9 : x;
+    box(G, x1, x2, 3.1, 3.3, z0 + 0.2, z0 + w - 0.2, o.k, o.d, "#f3d6b8");
+    box(
+      G,
+      s < 0 ? x2 - 0.06 : x1,
+      s < 0 ? x2 : x1 + 0.06,
+      3.3,
+      4,
+      z0 + 0.2,
+      z0 + w - 0.2,
+      o.rail || "#fff1dc",
+      o.rail || "#fff1dc",
+    );
+    for (let i = 0; i < 3; i++)
+      ball(
+        G,
+        s < 0 ? x2 - 0.15 : x1 + 0.15,
+        4.05,
+        z0 + 0.9 + i * 1.3,
+        0.26,
+        o.pot || "#3f9b6b",
+      );
+    /* mái */
+    if (o.roof) {
+      poly(
+        G,
+        [
+          [x - s * 0.5, h - 0.1, z0 - 0.3],
+          [x + s * 3, h + 1.8, z0 - 0.3],
+          [x + s * 3, h + 1.8, z0 + w],
+          [x - s * 0.5, h - 0.1, z0 + w],
+        ],
+        o.roof,
+      );
+      poly(
+        G,
+        [
+          [x - s * 0.5, h - 0.1, z0 - 0.3],
+          [x + s * 6.5, h - 0.1, z0 - 0.3],
+          [x + s * 3, h + 1.8, z0 - 0.3],
+        ],
+        o.d,
+      );
+      poly(
+        G,
+        [
+          [x - s * 0.5, h - 0.25, z0 - 0.32],
+          [x + s * 3, h + 1.65, z0 - 0.32],
+          [x + s * 3, h + 1.9, z0 - 0.32],
+          [x - s * 0.5, h, z0 - 0.32],
+        ],
+        o.k,
+      );
+    } else
+      box(
+        G,
+        s < 0 ? x - 6 : x - 0.2,
+        s < 0 ? x + 0.2 : x + 6,
+        h,
+        h + 0.5,
+        z0 - 0.15,
+        z0 + w,
+        o.k,
+        o.k,
+      );
+    if (o.lit) {
+      glow(G, x - s * 0.1, 1.3, z0 + 1.5, 3.4, "255,214,110", 0.55);
+      glow(G, x - s * 0.1, 4.4, z0 + 1.4, 2.2, "255,214,110", 0.5);
+      poly(
+        G,
+        [
+          [x, 0.01, z0 + 0.4],
+          [x, 0.01, z0 + 2.6],
+          [x - s * 2.4, 0.01, z0 + 3],
+          [x - s * 2.4, 0.01, z0],
+        ],
+        "rgba(255,220,130,.3)",
+      );
+    }
+  }
+  function wall(G, s, z0, w, c, k, fl) {
+    const x = s * 3.6,
+      a = pl(G, [x, 0, z0], [0, 1]);
+    box(G, s < 0 ? x - 0.25 : x, s < 0 ? x : x + 0.25, 0, 1.9, z0, z0 + w, c, c);
+    a.r(0, 1.8, w, 2, k);
+    a.r(0, 0, w, 0.3, k);
+    if (fl)
+      for (let i = (w * 1.7) | 0; i >= 0; i--) {
+        const z = z0 + i / 1.7;
+        ball(G, x - s * 0.1, 2 + Math.sin(i * 2.3) * 0.3, z, 0.62, "#4d8a58");
+        ball(
+          G,
+          x - s * 0.25,
+          2.1 + Math.sin(i * 1.7) * 0.35,
+          z - 0.1,
+          0.34,
+          i % 3 ? "#e0458c" : "#ff86b8",
+        );
+      }
+  }
+  function tree(G, x, z, h, c1, c2) {
+    box(G, x - 0.13, x + 0.13, 0, h * 0.6, z - 0.1, z + 0.1, "#6d4a45", "#523640");
+    for (const [a, b, r, k] of [
+      [-0.6, 0.62, 0.8, 0],
+      [0.6, 0.66, 0.85, 0],
+      [0, 0.85, 1.1, 0],
+      [-0.35, 0.82, 0.7, 1],
+      [0.3, 1, 0.6, 1],
+    ])
+      ball(G, x + a, h * b, z, r, k ? c2 : c1);
+  }
+  function palm(G, x, z, h) {
+    box(G, x - 0.09, x + 0.09, 0, h, z - 0.08, z + 0.08, "#8a6a5c", "#6a4c4a");
+    const q = toCam(G, [x, h, z]);
+    if (q[2] < 0.5) return;
+    const s = scr(G, q),
+      k = G.f / q[2],
+      c = G.c;
+    c.strokeStyle = G.haze
+      ? mix("#3c7d5b", G.haze, clamp((q[2] - 8) / 80, 0, 0.55))
+      : "#3c7d5b";
+    c.lineCap = "round";
+    c.lineWidth = k * 0.2;
+    for (let i = 0; i < 7; i++) {
+      const a = -Math.PI + (i * Math.PI) / 6;
+      c.beginPath();
+      c.moveTo(...s);
+      c.quadraticCurveTo(
+        s[0] + Math.cos(a) * k * 1.1,
+        s[1] + Math.sin(a) * k * 1.1 - k * 0.3,
+        s[0] + Math.cos(a) * k * 1.9,
+        s[1] + Math.sin(a) * k * 0.7 + k * 0.5,
+      );
+      c.stroke();
+    }
+  }
+  function wire(G, a, b, sag) {
+    const c = G.c;
+    let on = 0;
+    c.beginPath();
+    for (let i = 0; i <= 10; i++) {
+      const t = i / 10,
+        q = toCam(G, [
+          a[0] + (b[0] - a[0]) * t,
+          a[1] + (b[1] - a[1]) * t - sag * 4 * t * (1 - t),
+          a[2] + (b[2] - a[2]) * t,
+        ]);
+      if (q[2] < 0.3) {
+        on = 0;
+        continue;
+      }
+      const s = scr(G, q);
+      on ? c.lineTo(...s) : c.moveTo(...s);
+      on = 1;
+    }
+    c.strokeStyle = "rgba(43,27,77,.75)";
+    c.lineWidth = 1.6;
+    c.stroke();
+  }
+  function shop(G) {
+    const s = 1,
+      x = 3.5,
+      z = 44,
+      w = 6;
+    const a = pl(G, [x, 0, z], [0, 1]),
+      b = pl(G, [x, 0, z], [1, 0]);
+    b.r(0, 0, 6, 5, "#d98a5e");
+    a.r(0, 0, w, 5, "#ffb36b");
+    a.r(0.3, 0, w - 0.3, 3, "#fff2c0");
+    for (let r = 0; r < 4; r++)
+      for (let i = 0; i < 11; i++)
+        a.r(
+          0.5 + i * 0.46,
+          0.35 + r * 0.62,
+          0.86 + i * 0.46,
+          0.8 + r * 0.62,
+          ["#e8483f", "#12a99b", "#ffcf33", "#5b7fe0", "#ff86b8"][(i * 3 + r) % 5],
+        );
+    b.r(0.6, 0.9, 3.4, 2.6, "#fff2c0");
+    for (let i = 0; i < 6; i++)
+      b.r(
+        0.75 + i * 0.44,
+        1.1,
+        1.05 + i * 0.44,
+        1.9,
+        ["#e8483f", "#12a99b", "#ffcf33", "#5b7fe0"][i % 4],
+      );
+    for (let i = 0; i < 8; i++)
+      poly(
+        G,
+        [
+          [x, 3.4, z + i * 0.75],
+          [x, 3.4, z + i * 0.75 + 0.75],
+          [x - 1.7, 2.7, z + i * 0.75 + 0.75],
+          [x - 1.7, 2.7, z + i * 0.75],
+        ],
+        i % 2 ? "#fff" : "#e8483f",
+      );
+    box(G, x - 1.6, x - 0.7, 0, 0.5, z + 0.6, z + 2.2, "#5b7fe0", "#4463bd", "#ffcf33");
+    box(G, x - 1.5, x - 0.8, 0.5, 0.95, z + 0.8, z + 1.6, "#ff8a5c", "#d9693d");
+    b.r(-1.9, 3.4, 3.6, 4.7, "#c9292f");
+    b.r(-1.75, 3.52, 3.45, 4.58, "#e8332f");
+    b.t(0.85, 4.28, 0.5, "TẠP HÓA", "#ffe98a");
+    b.t(0.85, 3.78, 0.34, "Cô Hạnh", "#fff");
+    glow(G, x - 0.4, 2, z + 1.5, 5, "255,222,130", 0.7);
+    poly(
+      G,
+      [
+        [x, 0.01, z - 0.5],
+        [x, 0.01, z + w],
+        [x - 3.6, 0.01, z + w],
+        [x - 3.6, 0.01, z - 1],
+      ],
+      "rgba(255,222,130,.35)",
+    );
+  }
+  function site(G) {
+    /* nhà đang xây */ const x = -3.5,
+      z = 25,
+      w = 6.5;
+    const c = "#a78f95",
+      d = "#7f6a78",
+      k = "#3f335a";
+    poly(
+      G,
+      [
+        [x, 0, z],
+        [x - 6, 0, z],
+        [x - 6, 3, z],
+        [x, 3, z],
+      ],
+      k,
+    );
+    poly(
+      G,
+      [
+        [x - 0.5, 0, z],
+        [x - 0.5, 0, z + w],
+        [x - 0.5, 6, z + w],
+        [x - 0.5, 6, z],
+      ],
+      k,
+    );
+    for (const y of [3, 6]) box(G, x - 6, x, y, y + 0.35, z, z + w, c, d);
+    for (const i of [0, 2.05, 4.1, 6.15])
+      for (const y of [0, 3.35]) box(G, x - 0.4, x, y, y + 2.7, z + i, z + i + 0.35, c, d);
+    box(G, x - 6, x - 5.6, 0, 6, z, z + 0.3, c, d);
+    box(G, x - 3, x - 2.6, 0, 6, z, z + 0.3, c, d);
+    const a = pl(G, [x + 0.02, 0, z], [0, 1]);
+    a.r(0.4, 0, 2, 1.1, "#b0584a");
+    for (let i = 0; i < 3; i++) a.r(0.4, 0.3 + i * 0.3, 2, 0.34 + i * 0.3, "#7f3c3a");
+    for (let i = 0; i < 4; i++) {
+      const p = x + 0.35;
+      box(
+        G,
+        p - 0.04,
+        p + 0.04,
+        0,
+        7,
+        z + 0.4 + i * 1.9,
+        z + 0.5 + i * 1.9,
+        "#c9a25e",
+        "#9c7a45",
+      );
+    }
+    box(G, x + 0.3, x + 0.4, 2.9, 3, z, z + w, "#c9a25e", "#9c7a45");
+    ball(G, x + 1, 0.25, z + 3, 0.6, "#b99a86", 0.5);
+  }
+  function road(G) {
+    const { c, W, H, hy, cam } = G;
+    G.haze = "#f3a17f";
+    const A = (a) => G.cx + G.f * Math.tan(clamp(a - cam.yaw, -1.4, 1.4));
+    let g = c.createLinearGradient(0, hy - H * 0.62, 0, hy);
+    g.addColorStop(0, "#3a5fae");
+    g.addColorStop(0.45, "#a878ad");
+    g.addColorStop(0.74, "#f58a74");
+    g.addColorStop(1, "#ffd48b");
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, hy + 2);
+    const u = G.f,
+      sx = A(-0.05);
+    g = c.createRadialGradient(sx, hy - u * 0.06, 0, sx, hy - u * 0.06, u * 0.55);
+    g.addColorStop(0, "rgba(255,240,180,.95)");
+    g.addColorStop(1, "rgba(255,200,120,0)");
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, hy + 2);
+    c.fillStyle = "#fff4c4";
+    c.beginPath();
+    c.arc(sx, hy - u * 0.07, u * 0.085, 0, 7);
+    c.fill();
+    for (const [a, y, s] of [
+      [-0.5, 0.42, 1],
+      [0.28, 0.5, 1.3],
+      [0.75, 0.34, 0.9],
+      [-0.95, 0.3, 1.1],
+      [0.02, 0.33, 0.6],
+    ]) {
+      const X = A(a),
+        Y = hy - u * y;
+      c.fillStyle = "rgba(255,214,190,.85)";
+      for (const [dx, dy, r] of [
+        [-0.09, 0.01, 0.04],
+        [-0.03, -0.015, 0.06],
+        [0.05, -0.005, 0.052],
+        [0.12, 0.012, 0.035],
+      ]) {
+        c.beginPath();
+        c.ellipse(X + dx * u * s, Y + dy * u * s, r * u * s * 1.25, r * u * s * 0.8, 0, 0, 7);
+        c.fill();
+      }
+    }
+    c.fillStyle = "#c77d86";
+    c.beginPath();
+    c.moveTo(0, hy + 2);
+    for (let i = 0; i <= 30; i++) {
+      const X = (W * i) / 30;
+      c.lineTo(
+        X,
+        hy -
+          u *
+            (0.035 +
+              0.022 * Math.sin((X / u) * 5 + cam.yaw * 5) +
+              0.012 * Math.sin((X / u) * 13 + cam.yaw * 13)),
+      );
+    }
+    c.lineTo(W, hy + 2);
+    c.fill();
+    c.fillStyle = "#a9777c";
+    c.fillRect(0, hy, W, H - hy);
+    const Z = cam.z - 2,
+      E = cam.z + 95;
+    const strip = (a, b, f) =>
+      poly(
+        G,
+        [
+          [a, 0, Z],
+          [b, 0, Z],
+          [b, 0, E],
+          [a, 0, E],
+        ],
+        f,
+        1,
+      );
+    strip(-3.5, 3.5, "#d99f80");
+    strip(-2.6, 2.6, "#786787");
+    strip(-2.75, -2.6, "#f0c49a");
+    strip(2.6, 2.75, "#f0c49a");
+    for (let z = Math.ceil(Z / 3) * 3; z < cam.z + 60; z += 3) {
+      poly(
+        G,
+        [
+          [-2.6, 0, z],
+          [2.6, 0, z],
+          [2.6, 0, z + 0.07],
+          [-2.6, 0, z + 0.07],
+        ],
+        "#66567a",
+      );
+    }
+    for (let i = 0; i < 26; i++) {
+      const z = i * 2.7,
+        x = Math.sin(i * 4.7) * 2.3;
+      if (z > cam.z - 1)
+        poly(
+          G,
+          [
+            [x, 0, z],
+            [x + 0.16, 0, z + 0.1],
+            [x + 0.05, 0, z + 0.26],
+          ],
+          i % 2 ? "#ffb765" : "#e8695c",
+        );
+    }
+    g = c.createLinearGradient(0, hy, 0, H);
+    g.addColorStop(0, "rgba(255,214,140,.75)");
+    g.addColorStop(0.25, "rgba(255,190,130,.12)");
+    g.addColorStop(1, "rgba(43,27,77,.28)");
+    c.fillStyle = g;
+    c.fillRect(0, hy, W, H - hy);
+    const T = [
+      [
+        4,
+        () =>
+          house(G, -1, 4, 5, {
+            c: "#f2b84f",
+            d: "#c98548",
+            k: "#a8603f",
+            roof: "#c2503f",
+          }),
+      ],
+      [6, () => house(G, 1, 6, 5, { c: "#f08a8f", d: "#b85f7c", k: "#8d4568" })],
+      [
+        11.5,
+        () =>
+          house(G, -1, 11.5, 5, {
+            c: "#6fb3c9",
+            d: "#4a7ea3",
+            k: "#38608a",
+            door: "#3d6f74",
+          }),
+      ],
+      [13, () => wall(G, 1, 13, 7, "#e0a07f", "#a8603f", 1)],
+      [18, () => wall(G, -1, 17.2, 7, "#c98f80", "#8d4f55")],
+      [21, () => palm(G, -5.6, 21, 5.2)],
+      [19, () => tree(G, 5.6, 19, 4.6, "#4a8a5c", "#7bb56b")],
+      [
+        22,
+        () =>
+          house(G, 1, 22, 5, {
+            c: "#ffd98c",
+            d: "#d99a5b",
+            k: "#b8654a",
+            lit: 1,
+            roof: "#c2503f",
+          }),
+      ],
+      [25, () => site(G)],
+      [31, () => wall(G, 1, 30.5, 7, "#b98a90", "#7f4f6b")],
+      [
+        30,
+        () => {
+          poly(
+            G,
+            [
+              [3.5, 0, 30],
+              [6, 0, 30],
+              [6, 4.6, 30],
+              [3.5, 4.6, 30],
+            ],
+            "#3a2a55",
+          );
+        },
+      ],
+      [33, () => wall(G, -1, 32.5, 6, "#e0a07f", "#a8603f", 1)],
+      [36, () => tree(G, 5.8, 36, 5.4, "#4a8a5c", "#7bb56b")],
+      [
+        40,
+        () =>
+          house(G, -1, 40, 5, {
+            c: "#8fc48a",
+            d: "#5f9477",
+            k: "#467463",
+            roof: "#b34c43",
+          }),
+      ],
+      [44, () => shop(G)],
+      [48, () => house(G, -1, 48, 5, { c: "#f2a3a0", d: "#b86f80", k: "#8d4f6d" })],
+      [52, () => palm(G, 4.6, 52, 6)],
+      [
+        56,
+        () =>
+          house(G, 1, 56, 5, {
+            c: "#f2b84f",
+            d: "#c98548",
+            k: "#a8603f",
+            roof: "#c2503f",
+          }),
+      ],
+      [60, () => tree(G, -5, 60, 5.5, "#4a8a5c", "#7bb56b")],
+    ];
+    for (let z = 9; z < 70; z += 14)
+      T.push([
+        z,
+        () => {
+          box(G, -3.2, -3, 0, 7.4, z, z + 0.2, "#8b8199", "#665b7d");
+          box(G, -3.9, -2.3, 6.7, 6.85, z, z + 0.12, "#665b7d", "#4b4063");
+        },
+      ]);
+    for (let z = 9; z < 60; z += 14)
+      for (const x of [-2.4, -2.8, -3.4]) wire(G, [x, 6.9, z], [x, 6.9, z + 14], 0.8);
+    T.sort((a, b) => b[0] - a[0]).forEach((t) => t[0] + 9 > cam.z && t[1]());
+  }
+  function room(G) {
+    const { c, W, H, cam } = G;
+    G.haze = null;
+    c.fillStyle = "#e9d9b4";
+    c.fillRect(0, 0, W, H);
+    const L = -4,
+      R = 4,
+      Z0 = -3,
+      Z1 = 8.5,
+      h = 3.4;
+    poly(
+      G,
+      [
+        [L, 0, Z0],
+        [R, 0, Z0],
+        [R, 0, Z1],
+        [L, 0, Z1],
+      ],
+      "#d8a982",
+    );
+    for (let x = -4; x < 4; x++)
+      for (let z = -3; z < 8.5; z++)
+        if ((x + z) & 1)
+          poly(
+            G,
+            [
+              [x, 0, z],
+              [x + 1, 0, z],
+              [x + 1, 0, Math.min(z + 1, Z1)],
+              [x, 0, Math.min(z + 1, Z1)],
+            ],
+            "#e2b892",
+          );
+    poly(
+      G,
+      [
+        [L, h, Z0],
+        [R, h, Z0],
+        [R, h, Z1],
+        [L, h, Z1],
+      ],
+      "#fff6e0",
+    );
+    const b = pl(G, [L, 0, Z1], [1, 0]),
+      l = pl(G, [L, 0, Z0], [0, 1]),
+      r = pl(G, [R, 0, Z0], [0, 1]);
+    b.r(0, 0, 8, h, "#ffe9ab");
+    b.r(0, 0, 8, 1.05, "#58b7b0");
+    b.r(0, 1.05, 8, 1.12, "#2f8f8a");
+    l.r(0, 0, 11.5, h, "#ffdf94");
+    l.r(0, 0, 11.5, 1.05, "#4aa8a2");
+    l.r(0, 1.05, 11.5, 1.12, "#2f8f8a");
+    r.r(0, 0, 11.5, h, "#f7cf83");
+    r.r(0, 0, 11.5, 1.05, "#429a96");
+    r.r(0, 1.05, 11.5, 1.12, "#2f8f8a");
+    /* bảng */ b.r(1.2, 1.12, 6.8, 2.72, "#a8683f");
+    b.r(1.3, 1.22, 6.7, 2.62, "#1f6b55");
+    b.r(1.3, 1.22, 6.7, 1.3, "#2b8068");
+    b.t(4, 2.32, 0.24, "Tiết sinh hoạt", "#fff");
+    b.t(4, 1.86, 0.3, "Tôn trọng mình, tôn trọng bạn", "#ffe98a");
+    b.r(1.2, 1.06, 6.8, 1.14, "#c98a58");
+    b.r(2.4, 2.86, 5.6, 3.24, "#d8322f");
+    b.t(4, 3.05, 0.24, "DẠY TỐT, HỌC TỐT", "#ffe98a");
+    const k = toCam(G, [3.1, 2.95, Z1]);
+    if (k[2] > 0.3) {
+      ball(G, 3.1, 2.92, Z1 - 0.02, 0.27, INK);
+      ball(G, 3.1, 2.92, Z1 - 0.03, 0.23, "#ffffff");
+      const s = scr(G, k),
+        m = G.f / k[2];
+      c.strokeStyle = INK;
+      c.lineWidth = m * 0.035;
+      c.lineCap = "round";
+      c.beginPath();
+      c.moveTo(s[0], s[1] - m * 0.13 + m * 0.16);
+      c.lineTo(s[0], s[1] + m * 0.03);
+      c.lineTo(s[0] - m * 0.1, s[1] + m * 0.06);
+      c.stroke();
+    }
+    /* cửa sổ bên trái */
+    for (const z of [1.6, 4.8, 8]) {
+      l.r(z, 1.2, z + 2.3, 2.85, "#fff");
+      l.r(z + 0.1, 1.3, z + 2.2, 2.75, "#9fe0f5");
+      l.g(
+        [
+          [z + 0.1, 1.3],
+          [z + 2.2, 1.3],
+          [z + 2.2, 1.75],
+          [z + 1.6, 2.1],
+          [z + 1, 1.8],
+          [z + 0.5, 2.05],
+          [z + 0.1, 1.8],
+        ],
+        "#6fc07a",
+      );
+      l.g(
+        [
+          [z + 0.1, 2.4],
+          [z + 0.7, 2.75],
+          [z + 0.1, 2.75],
+        ],
+        "#fff",
+      );
+      l.r(z + 1.1, 1.3, z + 1.2, 2.75, "#fff");
+      for (let i = 1; i < 5; i++)
+        l.r(z + 0.1, 1.3 + i * 0.29, z + 2.2, 1.33 + i * 0.29, "#e9f5f5");
+      poly(
+        G,
+        [
+          [L + 0.2, 0.006, z - 3],
+          [L + 0.2, 0.006, z - 1],
+          [L + 2.6, 0.006, z - 1.6],
+          [L + 2.6, 0.006, z - 3.6],
+        ],
+        "rgba(255,248,200,.5)",
+      );
+    }
+    /* cửa ra vào và bảng tin bên phải */
+    r.r(8.3, 0, 9.7, 2.5, "#fff");
+    r.r(8.42, 0, 9.58, 2.4, "#9fe0f5");
+    r.g(
+      [
+        [8.42, 0],
+        [9.58, 0],
+        [9.58, 0.9],
+        [9, 1.2],
+        [8.42, 0.9],
+      ],
+      "#6fc07a",
+    );
+    r.r(3, 1.35, 6.6, 2.7, "#a8683f");
+    r.r(3.1, 1.45, 6.5, 2.6, "#ffd0a6");
+    [
+      ["#ff8f86", 3.3],
+      ["#8fd8e8", 4.1],
+      ["#ffcf33", 4.9],
+      ["#a9e4c4", 5.7],
+    ].forEach(([f, u], i) => r.r(u, 1.6 + (i % 2) * 0.15, u + 0.62, 2.35 + (i % 2) * 0.1, f));
+    /* quạt trần, đèn */
+    for (const z of [2, 5.6]) {
+      box(G, -0.03, 0.03, 2.95, h, z, z + 0.05, "#c9bfa8", "#c9bfa8");
+      for (let i = 0; i < 3; i++) {
+        const a = i * 2.09 + 0.5,
+          p = 0.13,
+          x = Math.cos(a),
+          y = Math.sin(a);
+        poly(
+          G,
+          [
+            [x * 0.1 - y * p, 2.95, z + y * 0.1 + x * p],
+            [x * 0.1 + y * p, 2.95, z + y * 0.1 - x * p],
+            [x * 0.95 + y * p, 2.95, z + y * 0.95 - x * p],
+            [x * 0.95 - y * p, 2.95, z + y * 0.95 + x * p],
+          ],
+          "#8fd0c9",
+        );
+      }
+      ball(G, 0, 2.93, z, 0.13, "#4aa8a2", 0.7);
+    }
+    for (const x of [-2.4, 2.4])
+      for (const z of [2.6, 5.8])
+        poly(
+          G,
+          [
+            [x - 0.09, h - 0.02, z],
+            [x + 0.09, h - 0.02, z],
+            [x + 0.09, h - 0.02, z + 1.3],
+            [x - 0.09, h - 0.02, z + 1.3],
+          ],
+          "#ffffff",
+        );
+    box(G, 1.7, 3.3, 0, 0.95, 7, 7.6, "#b9713f", "#8f5330", "#d99058");
+    box(G, 2.2, 2.5, 0.95, 1.25, 7.2, 7.4, "#ff8f86", "#d9695f");
+    for (let z = 5.6; z >= 0.7; z -= 1.6)
+      for (const x of [-3.6, 1.6]) {
+        box(
+          G,
+          x + 0.05,
+          x + 1.95,
+          0.42,
+          0.48,
+          z + 0.85,
+          z + 1.15,
+          "#c98a58",
+          "#9a6238",
+          "#e0a76f",
+        );
+        box(G, x + 0.15, x + 0.25, 0, 0.42, z + 0.95, z + 1.05, "#8f5330", "#74422a");
+        box(G, x + 1.75, x + 1.85, 0, 0.42, z + 0.95, z + 1.05, "#8f5330", "#74422a");
+        box(G, x + 0.1, x + 0.2, 0, 0.7, z + 0.1, z + 0.5, "#9a6238", "#7d4b2c");
+        box(G, x + 1.8, x + 1.9, 0, 0.7, z + 0.1, z + 0.5, "#9a6238", "#7d4b2c");
+        box(G, x + 0.1, x + 1.9, 0.45, 0.7, z + 0.42, z + 0.46, "#b9713f", "#8f5330");
+        box(G, x, x + 2, 0.7, 0.76, z, z + 0.55, "#c98a58", "#9a6238", "#eebb84");
+        const v = ((z * 10 + x * 7) | 0) % 3;
+        box(
+          G,
+          x + 0.3,
+          x + 0.75,
+          0.76,
+          0.82,
+          z + 0.12,
+          z + 0.42,
+          ["#ff8f86", "#5b7fe0", "#12a99b"][Math.abs(v)],
+          "#5a4a7a",
+          ["#ffb1aa", "#86a2f0", "#4ccabd"][Math.abs(v)],
+        );
+        box(
+          G,
+          x + 1.2,
+          x + 1.6,
+          0.76,
+          0.79,
+          z + 0.15,
+          z + 0.4,
+          "#ffffff",
+          "#d8d2e8",
+          "#ffffff",
+        );
+      }
+  }
+  const SCENE = { 1: road, 2: room };
+  function paint(cv, sc, cam, o = {}) {
+    const r = cv.getBoundingClientRect(),
+      d = Math.min(devicePixelRatio || 1, 2),
+      W = r.width || 300,
+      H = r.height || 200;
+    cv.width = W * d;
+    cv.height = H * d;
+    const c = cv.getContext("2d");
+    c.setTransform(d, 0, 0, d, 0, 0);
+    SCENE[sc]({
+      c,
+      W,
+      H,
+      cx: W * (o.cx || 0.5),
+      hy: H * (o.hy || 0.5),
+      f: o.f || Math.max(W * 0.62, H * 0.9),
+      cam,
+    });
+  }
+/* PHẦN 9: Trạng thái trò chơi và góc nhìn */
+  const S = {
+    view: "home",
+    hero: "nam",
+    name: "",
+    lv: 0,
+    step: 0,
+    sc: [0, 0, 0],
+    log: [],
+    done: {},
+    snd: true,
+  };
+  try {
+    Object.assign(S, JSON.parse(localStorage.getItem("luachon") || "{}"), {
+      view: "home",
+      lv: 0,
+      step: 0,
+      log: [],
+    });
+  } catch {}
+  const keep = () => {
+    try {
+      localStorage.setItem(
+        "luachon",
+        JSON.stringify({ hero: S.hero, name: S.name, done: S.done, snd: S.snd }),
+      );
+    } catch {}
+  };
+  const nm = () => S.name.trim() || C[S.hero].n;
+  const game = $("#game"),
+    cv = $("#cv"),
+    panel = $("#panel"),
+    bodyEl = $("#body"),
+    acts = $("#acts"),
+    pins = $("#pins"),
+    hands = $("#hands");
+  const cam = { x: 0, y: 1.45, z: 0, yaw: 0 },
+    V = { W: 1, H: 1, cx: 0, hy: 0, f: 1, cam };
+  let yawT = 0,
+    off = 0,
+    offV = 0,
+    dirty = 1,
+    bob = 0,
+    act = {},
+    side = false,
+    hyT = 200,
+    cxT = 0,
+    holdLook = false,
+    spots = [];
+  function measure() {
+    V.W = innerWidth;
+    V.H = innerHeight;
+    side = V.W > V.H * 1.25 && V.H < 540;
+    game.classList.toggle("side", side);
+    const r = panel.getBoundingClientRect(),
+      ph = side ? 0 : V.H - r.top;
+    game.style.setProperty("--pb", ph + "px");
+    const d = Math.min(devicePixelRatio || 1, 2);
+    if (cv.width !== ((V.W * d) | 0) || cv.height !== ((V.H * d) | 0)) {
+      cv.width = (V.W * d) | 0;
+      cv.height = (V.H * d) | 0;
+    }
+    V.d = d;
+    V.f = side ? V.H * 1.05 : Math.max(V.W * 0.6, V.H * 0.56);
+    hyT = clamp((V.H - ph) * 0.47, side ? V.H * 0.45 : 172, V.H * 0.5);
+    cxT = side ? V.W * 0.27 : V.W / 2;
+    dirty = 1;
+  }
+  const ro = new ResizeObserver(() => S.view == "game" && measure());
+  ro.observe(panel);
+  addEventListener("resize", () => {
+    S.view == "game" ? measure() : S.view == "home" && homeArt();
+  });
+  function put(a) {
+    const q = toCam(V, [a.x, 0, a.z]);
+    if (q[2] < 0.35) {
+      a.el.style.display = "none";
+      return;
+    }
+    a.el.style.display = "";
+    const s = scr(V, q),
+      h = (((C[a.id].m * V.f) / q[2]) * 480) / 452,
+      w = h / 2;
+    a.el.style.width = w + "px";
+    a.el.style.height = h + "px";
+    a.el.style.transform = `translate(${s[0] - w / 2}px,${s[1] - h * 0.972}px)`;
+    a.el.style.zIndex = (100 - q[2] * 5) | 0;
+    a.el.style.clipPath = a.crop ? `inset(-20% -40% ${a.crop * 100}% -40%)` : "";
+  }
+  function frame(t) {
+    requestAnimationFrame(frame);
+    if (S.view != "game") return;
+    if (Math.abs(hyT - V.hy) > 0.5 || Math.abs(cxT - V.cx) > 0.5) {
+      const k = calm.matches || !V.hy ? 1 : 0.2;
+      V.hy += (hyT - V.hy) * k;
+      V.cx += (cxT - V.cx) * k;
+      dirty = 1;
+    }
+    if (!holdLook && !drag && Math.abs(off) > 0.001) {
+      off *= 0.9;
+      dirty = 1;
+    }
+    if (offV) {
+      off = clamp(off + offV, -1.1, 1.1);
+      dirty = 1;
+    }
+    if (!dirty) return;
+    dirty = 0;
+    cam.yaw = yawT + off;
+    cam.y = 1.45 + Math.abs(Math.sin(bob)) * 0.045;
+    const c = cv.getContext("2d");
+    c.setTransform(V.d, 0, 0, V.d, 0, 0);
+    V.c = c;
+    SCENE[S.lv](V);
+    Object.values(act).forEach((a) => {
+      const q = toCam(V, [a.x, 0, a.z]);
+      if (q[2] > 0.4 && !a.crop) {
+        const s = scr(V, q),
+          r = (0.36 * V.f) / q[2];
+        c.fillStyle = "rgba(43,27,77,.3)";
+        c.beginPath();
+        c.ellipse(s[0], s[1], r, r * 0.24, 0, 0, 7);
+        c.fill();
+      }
+      put(a);
+    });
+    spots.forEach((p) => {
+      const q = toCam(V, p.at);
+      if (q[2] < 0.4) {
+        p.el.style.display = "none";
+        return;
+      }
+      const s = scr(V, q);
+      p.el.style.display = s[0] < 30 || s[0] > (side ? V.W * 0.54 : V.W) - 30 ? "none" : "";
+      p.el.style.transform = `translate(${s[0]}px,${Math.max(s[1], side ? 120 : 140)}px)`;
+    });
+  }
+  requestAnimationFrame(frame);
+  let drag = null;
+  const view = $("#view");
+  view.addEventListener("pointerdown", (e) => {
+    drag = { x: e.clientX, o: off };
+    view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener("pointermove", (e) => {
+    if (drag) {
+      off = clamp(drag.o - ((e.clientX - drag.x) / V.f) * 1.2, -1.1, 1.1);
+      dirty = 1;
+    }
+  });
+  for (const n of ["pointerup", "pointercancel"])
+    view.addEventListener(n, () => (drag = null));
+  for (const [b, d] of [
+    ["#lkl", -0.022],
+    ["#lkr", 0.022],
+  ]) {
+    const e = $(b);
+    e.addEventListener("pointerdown", () => (offV = d));
+    for (const n of ["pointerup", "pointerleave", "pointercancel"])
+      e.addEventListener(n, () => (offV = 0));
+    e.addEventListener("click", (v) => {
+      if (!v.detail) {
+        off = clamp(off + d * 12, -1.1, 1.1);
+        dirty = 1;
+      }
+    });
+  }
+/* PHẦN 10: Âm thanh */
+  let ac;
+  function snd(k) {
+    if (!S.snd) return;
+    try {
+      ac = ac || new AudioContext();
+      if (ac.state == "suspended") ac.resume();
+      const n = ac.currentTime,
+        p = (f, t, d, v = 0.06, ty = "triangle", f2) => {
+          const o = ac.createOscillator(),
+            g = ac.createGain();
+          o.type = ty;
+          o.frequency.setValueAtTime(f, n + t);
+          if (f2) o.frequency.exponentialRampToValueAtTime(f2, n + t + d);
+          g.gain.setValueAtTime(v, n + t);
+          g.gain.exponentialRampToValueAtTime(0.0008, n + t + d);
+          o.connect(g).connect(ac.destination);
+          o.start(n + t);
+          o.stop(n + t + d);
+        };
+      ({
+        tap: () => p(520, 0, 0.08),
+        step: () => p(120, 0, 0.09, 0.09, "sine", 60),
+        safe: () => [523, 659, 784].forEach((f, i) => p(f, i * 0.09, 0.25)),
+        mid: () => [440, 494].forEach((f, i) => p(f, i * 0.1, 0.2)),
+        risk: () => p(220, 0, 0.5, 0.08, "sawtooth", 90),
+        freeze: () => p(330, 0, 0.5, 0.06, "sine", 260),
+        heart: () => {
+          p(70, 0, 0.14, 0.25, "sine");
+          p(60, 0.2, 0.16, 0.2, "sine");
+        },
+        shout: () => p(500, 0, 0.16, 0.07, "square", 900),
+        win: () => [523, 659, 784, 1047].forEach((f, i) => p(f, i * 0.12, 0.35)),
+      })[k]();
+    } catch {}
+  }
+/* PHẦN 11: Các lệnh lời thoại, lựa chọn và thử thách */
+  const QUIT = Symbol();
+  let abort = null;
+  const pr = (f) =>
+    new Promise((res, rej) => {
+      abort = rej;
+      f(res);
+    });
+  const tw = (ms, fn) =>
+    pr((res) => {
+      if (calm.matches) ms = Math.min(ms, 60);
+      const t0 = performance.now(),
+        me = abort;
+      const k = () => {
+        if (abort !== me) return;
+        const t = clamp((performance.now() - t0) / ms, 0, 1);
+        fn(t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
+        dirty = 1;
+        t < 1 ? requestAnimationFrame(k) : res();
+      };
+      k();
+    });
+  const wait = (ms) => pr((r) => setTimeout(r, ms));
+  const looks = (y, ms = 600) => {
+    const a = yawT,
+      b = off;
+    return tw(ms, (t) => {
+      yawT = a + (y - a) * t;
+      off = b * (1 - t);
+    });
+  };
+  const camTo = (z, ms, x = 0) => {
+    const a = cam.z,
+      b = cam.x;
+    return tw(ms, (t) => {
+      cam.z = a + (z - a) * t;
+      cam.x = b + (x - b) * t;
+      bob = (cam.z - a) * 2.6;
+    });
+  };
+  function pose(id, f, p) {
+    const a = act[id];
+    if (!a) return;
+    if (f && a.f !== f) {
+      a.f = f;
+      a.el.querySelector(".f").innerHTML = face(f, C[id]);
+    }
+    if (p && a.p !== p) {
+      a.p = p;
+      a.el.querySelector(".bd").innerHTML = body(C[id], p);
+    }
+  }
+  function add(id, x, z, f, p, crop) {
+    if (!act[id]) {
+      const d = document.createElement("div");
+      d.innerHTML = person(id, f || C[id].f, p);
+      const el = d.firstChild;
+      $("#actors").append(el);
+      act[id] = { id, el, x, z, f: f || C[id].f, p: p || "idle", crop };
+    } else {
+      Object.assign(act[id], { x, z, crop });
+      pose(id, f, p);
+    }
+    dirty = 1;
+  }
+  const rm = (id) => {
+    act[id]?.el.remove();
+    delete act[id];
+    dirty = 1;
+  };
+  const go = (id, x, z, ms) => {
+    const a = act[id],
+      q = a.x,
+      w = a.z;
+    return tw(ms, (t) => {
+      a.x = q + (x - q) * t;
+      a.z = w + (z - w) * t;
+    });
+  };
+  function set(z, o = {}, yaw = 0) {
+    cam.z = z;
+    cam.x = 0;
+    yawT = yaw;
+    off = 0;
+    for (const k in act) if (!o[k]) rm(k);
+    for (const k in o) add(k, ...o[k]);
+    hand();
+    mood();
+  }
+  const mood = (m) => {
+    game.classList.toggle("tense", m == "tense");
+    if (m != "frozen") game.classList.remove("frozen");
+    else game.classList.add("frozen");
+  };
+  /* tay của em, nhìn từ chính mắt em */
+  function hand(k) {
+    const sk = C[S.hero].sk,
+      s = st(5),
+      sl = `<path d="M34 210 40 150h62l10 60Z" fill="#fff" ${s}/>`;
+    const fist = `<svg viewBox="0 0 150 200" class="@">${sl}<path d="M46 158 50 104h44l4 54Z" fill="${sk}" ${s}/><path d="M38 78q0-26 24-28l30-2q22 0 22 24v18q0 26-26 26H62q-24 0-24-22Z" fill="${sk}" ${s}/><path d="M56 52v22M74 50v24M92 50v24" fill="none" ${s}/><path d="M40 84q24-12 42 4 6 12-8 14-20 2-34-4Z" fill="${sk}" ${s}/></svg>`;
+    const palm = `<svg viewBox="0 0 150 200" class="@">${sl}<path d="M48 158 46 100 30 82q-14-16-4-24 9-6 18 6l6 8-4-48q0-12 10-12t11 11l4 28 1-38Q73 2 83 2t10 11l1 38 6-30q3-11 12-9t8 13l-6 36 8-20q5-9 13-5t4 14l-14 48q-6 20-18 30l-3 30Z" fill="${sk}" ${s}/><path d="M53 68q6-5 12 0M74 64q6-5 12 0M94 68q6-5 11 1" fill="none" stroke="${INK}" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/></svg>`;
+    const phone = `<svg viewBox="0 0 150 200" class="r"><rect x="34" y="-34" width="82" height="146" rx="13" fill="#3a2f58" ${s}/><rect x="41" y="-24" width="68" height="124" rx="6" fill="#d6f3ee"/><circle cx="75" cy="14" r="17" fill="#ffcf33" ${st(3)}/><text x="75" y="52" text-anchor="middle" font-family="Arial" font-weight="700" font-size="14" fill="${INK}">Đang gọi</text><text x="75" y="76" text-anchor="middle" font-family="Arial" font-weight="700" font-size="22" fill="${INK}">${S.lv == 1 && S.step < 4 ? "Bố" : "111"}</text>${sl}<path d="M46 158 44 112q-16-20-14-46 8-6 14 2l2 28h58l2-30q8-6 13 2 2 28-13 46l-4 44Z" fill="${sk}" ${s}/></svg>`;
+    const lr = (f) =>
+      f.replace("@", "l") + f.replace("@", "r").replace("<svg ", '<svg style="scale:-1 1" ');
+    hands.className = k || "";
+    hands.innerHTML = !k
+      ? ""
+      : k == "phone"
+        ? phone
+        : k == "stop"
+          ? palm.replace("@", "r")
+          : k == "shout"
+            ? lr(palm)
+            : lr(fist);
+  }
+  function stats(d) {
+    if (d) S.sc = S.sc.map((v, i) => clamp(Math.round(v + d[i]), 0, 100));
+    $$("#stat u").forEach((u, i) => (u.style.width = S.sc[i] + "%"));
+  }
+  let hf;
+  const heroFace = (f) => {
+    if (hf === f + S.hero) return;
+    hf = f + S.hero;
+    const e = $("#stat svg");
+    e.outerHTML = person(S.hero, f, 0, 1);
+    $("#stat svg").style.background = C[S.hero].bg;
+  };
+  const fmt = (s) => s.replaceAll("{n}", nm());
+  const btn = (t, cls, fn) => {
+    const b = document.createElement("button");
+    b.className = cls;
+    b.textContent = fmt(t);
+    b.onclick = fn;
+    return b;
+  };
+  function clear(cls = "") {
+    acts.className = cls;
+    acts.replaceChildren();
+    bodyEl.replaceChildren();
+  }
+  const el = (t, id, txt, cls) => {
+    const e = document.createElement(t);
+    if (id) e.id = id;
+    if (cls) e.className = cls;
+    e.textContent = txt;
+    return e;
+  };
+  let skip = null;
+  /* lời thoại: who = nhân vật, 'em' = em nói, null = lời dẫn */
+  function say(who, text, f, p) {
+    text = fmt(text);
+    if (who && who != "em") {
+      pose(who, f, p);
+    } else if (f) heroFace(f);
+    return pr((res) => {
+      clear();
+      const me = abort;
+      if (who) {
+        const n = el("div", "name", who == "em" ? nm() : C[who].n);
+        n.style.background = who == "em" ? "#ffcf33" : C[who].tag || "#ffcf33";
+        bodyEl.append(n);
+      }
+      const t = el("p", "txt", "", who ? "" : "th");
+      t.setAttribute("aria-hidden", "true");
+      bodyEl.append(t);
+      $("#live").textContent = (who ? (who == "em" ? nm() : C[who].n) + ": " : "") + text;
+      /* giữ chỗ trước để khung không nhảy */ const a = document.createElement("span"),
+        b = document.createElement("span");
+      b.style.opacity = 0;
+      b.textContent = text;
+      t.append(a, b);
+      const A = act[who]?.el;
+      A?.classList.add("talk");
+      let i = 0,
+        done = false;
+      const fin = () => {
+        done = true;
+        a.textContent = text;
+        b.textContent = "";
+        A?.classList.remove("talk");
+      };
+      const next = () => {
+        if (abort !== me) return;
+        if (!done) return fin();
+        snd("tap");
+        skip = null;
+        res();
+      };
+      skip = next;
+      acts.append(btn("Tiếp", "btn", next));
+      acts.lastChild.focus({ preventScroll: true });
+      const ty = () => {
+        if (done || abort !== me) {
+          A?.classList.remove("talk");
+          return;
+        }
+        i += 1;
+        a.textContent = text.slice(0, i);
+        b.textContent = text.slice(i);
+        i < text.length ? setTimeout(ty, 17) : fin();
+      };
+      calm.matches ? fin() : ty();
+    });
+  }
+  const LAB = {
+    safe: "Lựa chọn an toàn",
+    mid: "Tạm ổn, vẫn có cách tốt hơn",
+    risk: "Tạm dừng! Cách này rủi ro",
+    freeze: "Phản ứng tự nhiên, không phải lỗi của em",
+  };
+  function feedback(k, text, again) {
+    return pr((res) => {
+      clear();
+      snd(k);
+      bodyEl.append(el("div", "", LAB[k], "fb " + k), el("p", "txt", fmt(text)));
+      $("#live").textContent = LAB[k] + ". " + fmt(text);
+      heroFace({ safe: "happy", mid: "neutral", risk: "worried", freeze: "worried" }[k]);
+      acts.append(
+        btn(again ? "Quay lại chọn lại" : "Tiếp tục", "btn", () => {
+          snd("tap");
+          res();
+        }),
+      );
+      acts.lastChild.focus({ preventScroll: true });
+    });
+  }
+  const shuf = (a) =>
+    a
+      .map((v) => [Math.random(), v])
+      .sort((x, y) => x[0] - y[0])
+      .map((v) => v[1]);
+  async function ask(q, opts) {
+    let left = shuf(opts),
+      tries = 0,
+      rec = null;
+    const was = game.classList.contains("tense");
+    for (;;) {
+      const o = await pr((res) => {
+        clear("c");
+        bodyEl.append(el("p", "q", fmt(q)));
+        $("#live").textContent = fmt(q);
+        left.forEach((o) =>
+          acts.append(
+            btn(o.t, "o", () => {
+              snd("tap");
+              res(o);
+            }),
+          ),
+        );
+      });
+      if (!rec) S.log.push((rec = { q: fmt(q), t: fmt(o.t), k: o.k }));
+      if (o.act) await o.act();
+      const again = o.k == "risk" || o.k == "freeze";
+      if (again) mood("frozen");
+      if (o.k == "safe") stats((o.fx || [17, 17, 14]).map((v) => v * (tries ? 0.65 : 1)));
+      if (o.k == "mid") stats([7, 4, 5]);
+      if (o.k == "risk") stats([-6, -3, 0]);
+      await feedback(o.k, o.fb, again);
+      if (!again) {
+        rec.end = fmt(o.t);
+        return o;
+      }
+      tries++;
+      left = left.filter((x) => x !== o);
+      mood(was ? "tense" : "");
+      if (o.undo) await o.undo();
+    }
+  }
+  /* giữ nút để bước đi */
+  function walk(to, msg = "Giữ để đi tiếp") {
+    return pr((res) => {
+      clear();
+      const me = abort;
+      bodyEl.append(el("p", "q", msg));
+      let on = false,
+        last = performance.now(),
+        st0 = 0,
+        until = 0;
+      hand("walk");
+      hands.classList.remove("walk");
+      const b = btn("Đi tiếp", "btn big", null);
+      acts.append(b);
+      b.focus({ preventScroll: true });
+      const dn = (e) => {
+          on = true;
+          until = performance.now() + 650;
+          hands.classList.add("walk");
+        },
+        upp = () => (on = false);
+      b.addEventListener("pointerdown", dn);
+      for (const n of ["pointerup", "pointerleave", "pointercancel"])
+        b.addEventListener(n, upp);
+      b.addEventListener("contextmenu", (e) => e.preventDefault());
+      b.addEventListener("click", (e) => {
+        if (!e.detail) (dn(), (on = false));
+      });
+      walkKey = (v) => (v ? dn() : upp());
+      const k = (t) => {
+        if (abort !== me) {
+          walkKey = null;
+          return;
+        }
+        const n = performance.now(),
+          dt = Math.min(0.05, (n - last) / 1000);
+        last = n;
+        if (on || n < until) {
+          cam.z = Math.min(to, cam.z + dt * (calm.matches ? 6 : 3));
+          bob += calm.matches ? 0 : dt * 6;
+          dirty = 1;
+          if (n - st0 > 420) {
+            st0 = n;
+            snd("step");
+          }
+        } else hands.classList.remove("walk");
+        if (cam.z >= to) {
+          walkKey = null;
+          hand();
+          return res();
+        }
+        requestAnimationFrame(k);
+      };
+      requestAnimationFrame(k);
+    });
+  }
+  let walkKey = null;
+  /* bấm liên tục */
+  function mash(q, label, n, tick) {
+    return pr((res) => {
+      clear();
+      bodyEl.append(el("p", "q", q));
+      const bar = el("div", "bar", "");
+      const u = document.createElement("u");
+      bar.append(u);
+      let i = 0;
+      const b = btn(label, "btn big", () => {
+        i++;
+        u.style.width = (i / n) * 100 + "%";
+        tick(i / n);
+        if (i >= n) (setTimeout(res, 350), (b.disabled = true));
+      });
+      acts.append(bar, b);
+      b.focus({ preventScroll: true });
+    });
+  }
+  /* nhìn quanh và chạm vào điểm */
+  async function find(q, list, need) {
+    holdLook = true;
+    $("#lkl").hidden = $("#lkr").hidden = false;
+    let got = 0;
+    try {
+      await pr((res) => {
+        clear();
+        bodyEl.append(el("p", "q", q));
+        const t = el(
+          "p",
+          "txt",
+          "Vuốt màn hình hoặc bấm mũi tên để nhìn quanh, rồi chạm vào dấu hỏi.",
+          "th",
+        );
+        bodyEl.append(t);
+        $("#live").textContent = q;
+        spots = list.map((p) => {
+          const b = el("button", "", "?");
+          b.setAttribute("aria-label", p.n);
+          b.onclick = () => {
+            if (b.disabled) return;
+            b.disabled = true;
+            b.className = p.ok ? "ok" : "no";
+            b.textContent = p.ok ? "✓" : "✕";
+            snd(p.ok ? "safe" : "mid");
+            t.textContent = p.fb;
+            t.className = "";
+            $("#live").textContent = p.fb;
+            if (p.ok && ++got == need) {
+              stats([5, 3, 5]);
+              acts.append(
+                btn("Tiếp tục", "btn", () => {
+                  snd("tap");
+                  res();
+                }),
+              );
+              acts.lastChild.focus({ preventScroll: true });
+            }
+          };
+          pins.append(b);
+          return { ...p, el: b };
+        });
+        dirty = 1;
+      });
+    } finally {
+      holdLook = false;
+      $("#lkl").hidden = $("#lkr").hidden = true;
+      pins.replaceChildren();
+      spots = [];
+    }
+  }
+  /* xếp đúng thứ tự */
+  function order(q, list) {
+    return pr((res) => {
+      clear("c");
+      bodyEl.append(el("p", "q", q));
+      let i = 0;
+      shuf(list.map((t, k) => [t, k])).forEach(([t, k]) => {
+        const b = btn(t, "o", () => {
+          if (k === i) {
+            i++;
+            b.disabled = true;
+            b.textContent = i + ". " + t;
+            snd("tap");
+            if (i == list.length) {
+              snd("safe");
+              stats([3, 8, 3]);
+              acts.className = "";
+              acts.append(
+                btn("Tiếp tục", "btn", () => {
+                  snd("tap");
+                  res();
+                }),
+              );
+              acts.lastChild.focus({ preventScroll: true });
+            }
+          } else {
+            b.classList.remove("shake");
+            void b.offsetWidth;
+            b.classList.add("shake");
+            snd("mid");
+          }
+        });
+        acts.append(b);
+      });
+    });
+  }
+  addEventListener("keydown", (e) => {
+    if (S.view != "game" || e.target.closest("dialog")) return;
+    if (["ArrowLeft", "a"].includes(e.key)) offV = -0.02;
+    if (["ArrowRight", "d"].includes(e.key)) offV = 0.02;
+    if (["ArrowUp", "w"].includes(e.key) && walkKey && !e.repeat) walkKey(1);
+  });
+  addEventListener("keyup", (e) => {
+    offV = 0;
+    if (["ArrowUp", "w"].includes(e.key) && walkKey) walkKey(0);
+  });
+  panel.addEventListener("click", (e) => {
+    if (skip && !e.target.closest("button")) skip();
+  });
+/* PHẦN 12: Màn 1, Con đường về nhà */
+  const MAN = { x: 0.25, z: 26 };
+  const L1 = {
+    title: "Con đường về nhà",
+    steps: [
+      async () => {
+        set(0);
+        heroFace("neutral");
+        await say(
+          null,
+          "Năm rưỡi chiều. Lớp học thêm vừa tan, hôm nay em đi bộ về một mình.",
+        );
+        await say(null, "Con đường này em đi mỗi ngày, nhưng giờ này vắng hơn mọi khi.");
+        await walk(15.5);
+      },
+      async () => {
+        set(15.5);
+        await find(
+          "Nếu cần giúp, em có thể chạy tới đâu? Tìm 2 nơi an toàn.",
+          [
+            {
+              n: "Ngôi nhà sáng đèn",
+              at: [3.3, 3.3, 24.5],
+              ok: 1,
+              fb: "Nhà sáng đèn, có người bên trong. Em có thể gõ cửa hoặc gọi to để nhờ giúp.",
+            },
+            {
+              n: "Tiệm tạp hóa",
+              at: [2.2, 3.2, 44],
+              ok: 1,
+              fb: "Tiệm tạp hóa cô Hạnh luôn có người ra vào. Đây là nơi rất tốt để chạy tới.",
+            },
+            {
+              n: "Ngôi nhà đang xây",
+              at: [-3.5, 2.2, 26.5],
+              fb: "Nhà đang xây, không có ai ở. Chạy vào đây thì khó có người nghe thấy em.",
+            },
+            {
+              n: "Ngõ tối",
+              at: [4, 0.9, 30],
+              fb: "Ngõ tối và vắng. Em không nên chạy vào đây.",
+            },
+          ],
+          2,
+        );
+        await say(null, "Em ghi nhớ hai nơi đó trong đầu rồi đi tiếp.");
+        await walk(22);
+      },
+      async () => {
+        set(22, { man: [-1.6, 30, "happy", "wave"] });
+        await say("man", "Cháu ơi! Cháu học lớp cô Lan phải không?", "happy", "wave");
+        await go("man", MAN.x, 25.4, 1300);
+        await say(
+          "man",
+          "Chú là bạn của bố cháu này. Cháu đi có một mình thôi à?",
+          "happy",
+          "idle",
+        );
+        await say(null, "Em không nhớ là đã gặp chú này bao giờ.", "worried");
+        await ask("Người này nói là bạn của bố. Em sẽ làm gì?", [
+          {
+            k: "risk",
+            t: "“Dạ, cháu tên {n}, nhà cháu ở cuối đường này ạ.”",
+            act: async () => {
+              await say("em", "Dạ, cháu tên {n}, nhà cháu ở cuối đường này ạ.");
+              await go("man", MAN.x, 24.3, 700);
+              await say("man", "Thế à? Vậy để chú đưa về, giờ chú biết nhà rồi.", "sly");
+            },
+            undo: () => go("man", MAN.x, 25.4, 500),
+            fb: "Tên, nơi ở và việc em đang đi một mình là thông tin mà người có ý xấu có thể lợi dụng. Em không cần trả lời, dù họ nói là quen bố mẹ.",
+          },
+          {
+            k: "mid",
+            t: "Cúi mặt, đi thật nhanh qua người đó",
+            fb: "Em không bắt buộc phải trả lời ai. Nhưng khi cúi mặt, em khó quan sát xem họ đang làm gì. Hãy giữ khoảng cách, nhìn rõ và nói một câu dứt khoát.",
+          },
+          {
+            k: "safe",
+            t: "Đứng cách xa vài bước: “Cháu phải về ngay ạ.”",
+            act: async () => {
+              hand("stop");
+              await camTo(21.2, 500);
+              await say("em", "Cháu phải về ngay ạ.", "brave");
+            },
+            fb: "Đứng cách vài bước chân để em luôn có chỗ lùi lại. Cẩn thận không phải là vô lễ, em không cần xin lỗi.",
+          },
+          {
+            k: "safe",
+            t: "Lấy điện thoại: “Để cháu gọi hỏi bố đã.”",
+            fx: [17, 14, 20],
+            act: async () => {
+              hand("phone");
+              await say("em", "Để cháu gọi hỏi bố đã ạ.", "brave");
+              await say("man", "Ơ, không cần gọi đâu cháu!", "shock", "up");
+            },
+            fb: "Hỏi lại bố mẹ là cách kiểm tra rất nhanh. Người thật sự quen bố mẹ sẽ không ngăn em gọi.",
+          },
+        ]);
+      },
+      async () => {
+        set(21.6, { man: [MAN.x, 25, "happy", "idle"] });
+        await say(null, "Em đã cảnh giác, nhưng người đó vẫn chưa chịu đi.");
+        await say(
+          "man",
+          "Khoan đã! Chú có quà cho cháu này, tai nghe mới tinh.",
+          "happy",
+          "gift",
+        );
+        await looks(-0.5, 700);
+        await say("man", "Sang ngôi nhà đang xây kia với chú, còn nhiều thứ hay lắm.");
+        await looks(0, 600);
+        await say("man", "Mà đừng kể với ai nhé. Bí mật của hai chú cháu mình thôi.", "sly");
+        await ask("Có quà, có chỗ vắng, lại phải giữ bí mật. Em sẽ làm gì?", [
+          {
+            k: "risk",
+            t: "Nhận quà, vì từ chối thì ngại",
+            act: async () => {
+              await go("man", MAN.x, 23.9, 700);
+              await say("man", "Nhận quà rồi thì phải đi với chú chứ.", "sly");
+            },
+            undo: () => go("man", MAN.x, 25, 500),
+            fb: "Quà có thể được dùng để khiến em thấy mắc nợ. Em không nợ ai điều gì cả. Nếu lỡ nhận rồi, em vẫn có quyền từ chối và bỏ đi.",
+          },
+          {
+            k: "risk",
+            t: "Đi theo xem thử một chút rồi về",
+            act: async () => {
+              await looks(-0.45, 600);
+              await say(
+                null,
+                "Càng đến gần, xung quanh càng tối và không còn ai.",
+                "worried",
+              );
+            },
+            undo: () => looks(0, 400),
+            fb: "Ở chỗ vắng, không ai nhìn thấy hay nghe thấy em. Đừng đi theo ai đến nơi khuất, dù chỉ “một chút”.",
+          },
+          {
+            k: "mid",
+            t: "“Dạ, để hôm khác ạ.”",
+            fb: "Em đã không đi theo, tốt lắm. Nhưng “để hôm khác” nghe như vẫn còn cơ hội. Em cứ nói thẳng là “Không”.",
+          },
+          {
+            k: "safe",
+            t: "“Không ạ! Cháu sẽ kể chuyện này với bố mẹ.”",
+            fx: [17, 20, 17],
+            act: async () => {
+              hand("stop");
+              await say("em", "Không ạ! Cháu sẽ kể chuyện này với bố mẹ.", "brave");
+              await say("man", "Kìa, sao lại kể…", "shock", "up");
+            },
+            fb: "“Đừng kể với ai” là dấu hiệu báo động rất lớn. Người lớn tử tế không bắt trẻ giấu bố mẹ.",
+          },
+        ]);
+      },
+      async () => {
+        set(21.6, { man: [MAN.x, 25, "sly", "idle"] });
+        mood("tense");
+        snd("heart");
+        await go("man", 0.1, 23.7, 900);
+        await say("man", "Sao bướng thế? Đứng lại đây với chú!", "angry", "block");
+        snd("heart");
+        await say(null, "Người đó dang tay chắn đường em. Tim em đập thình thịch.", "shock");
+        await ask("Ngay lúc này, em sẽ làm gì?", [
+          {
+            k: "freeze",
+            t: "Đứng im vì quá sợ",
+            fb: "Rất nhiều người bị cứng người khi sợ, cơ thể tự phản ứng như vậy. Em không làm gì sai. Khi cử động lại được, hãy hít sâu, hét to và chạy.",
+          },
+          {
+            k: "risk",
+            t: "Chạy vào nhà đang xây để trốn",
+            act: () => looks(-0.5, 500),
+            undo: () => looks(0, 400),
+            fb: "Chỗ đó vắng và chỉ có một lối ra, người khác khó thấy em. Hãy chạy về phía có đèn, có người.",
+          },
+          {
+            k: "safe",
+            t: "Hét to: “Cứu cháu với! Cháu không quen người này!”",
+            fx: [18, 20, 18],
+            act: async () => {
+              hand("shout");
+              await mash("Hét thật to! Bấm liên tục!", "CỨU CHÁU VỚI!", 8, () =>
+                snd("shout"),
+              );
+              mood();
+              pose("man", "shock", "up");
+              await go("man", 0.6, 26.5, 600);
+              await say("man", "Suỵt! Im… im nào!", "shock");
+            },
+            fb: "Tiếng hét khiến người xung quanh chú ý, đó là điều kẻ xấu sợ nhất. Câu “Cháu không quen người này” giúp mọi người hiểu ngay chuyện gì đang xảy ra.",
+          },
+          {
+            k: "safe",
+            t: "Lùi lại rồi chạy hết sức về phía tiệm tạp hóa",
+            fx: [20, 17, 18],
+            act: () => camTo(20.6, 500),
+            fb: "Chạy ngay đến nơi có ánh đèn và có người. Vứt cả cặp sách nếu nặng, đồ đạc có thể mua lại.",
+          },
+        ]);
+        mood();
+        pose("man", "shock", "up");
+        await go("man", -2.2, 26, 500);
+        hand("run");
+        const a = cam.z;
+        await mash("Chạy về phía tiệm tạp hóa! Bấm liên tục!", "CHẠY!", 12, (t) => {
+          const f = cam.z,
+            g = a + (41 - a) * t;
+          let i = 0;
+          const k = () => {
+            i++;
+            cam.z = f + (g - f) * Math.min(1, i / 9);
+            cam.x = (0.7 * (cam.z - a)) / (41 - a);
+            bob += calm.matches ? 0 : 0.35;
+            dirty = 1;
+            if (i < 9) requestAnimationFrame(k);
+          };
+          k();
+          snd("step");
+        });
+        hand();
+      },
+      async () => {
+        set(41, { hanh: [1.05, 43.4, "shock", "open"] }, 0.12);
+        cam.x = 0.7;
+        await say(
+          "hanh",
+          "{n} đấy à? Vào đây với cô! Có chuyện gì mà cháu chạy hớt hải thế?",
+          "worried",
+          "open",
+        );
+        await ask("Em đã đến nơi an toàn. Em nói gì với cô Hạnh?", [
+          {
+            k: "risk",
+            t: "“Dạ… không có gì đâu ạ.”",
+            fb: "Em có thể thấy xấu hổ hoặc sợ bị mắng, điều đó dễ hiểu. Nhưng nếu không ai biết, em phải chịu một mình và người kia có thể làm vậy với bạn khác.",
+          },
+          {
+            k: "mid",
+            t: "Nhắn tin kể cho bạn thân trước",
+            fb: "Chia sẻ với bạn là tốt, nhưng bạn em cũng là trẻ em. Em cần thêm một người lớn đáng tin có thể hành động ngay.",
+          },
+          {
+            k: "safe",
+            t: "“Có người chặn đường cháu. Cô gọi bố mẹ giúp cháu với!”",
+            fx: [15, 16, 24],
+            act: async () => {
+              await say("em", "Có người chặn đường cháu. Cô gọi bố mẹ giúp cháu với!", "sad");
+              await say(
+                "hanh",
+                "Cô gọi ngay đây. Cháu ngồi trong này, có cô ở đây rồi.",
+                "happy",
+                "phone",
+              );
+            },
+            fb: "Em kể ngay, kể rõ và nhờ đúng việc cần làm. Người lớn sẽ giúp được em nhanh hơn nhiều.",
+          },
+          {
+            k: "safe",
+            t: "“Cô cho cháu gọi 111 với ạ.”",
+            fx: [16, 18, 22],
+            act: async () => {
+              hand("phone");
+              await say("em", "Cô cho cháu gọi 111 với ạ.", "brave");
+              await say(
+                "hanh",
+                "Đúng rồi, gọi đi cháu. Cô ngồi đây với cháu.",
+                "happy",
+                "open",
+              );
+            },
+            fb: "111 là Tổng đài quốc gia bảo vệ trẻ em, miễn phí và có người nghe máy cả ngày lẫn đêm. Khi đang nguy hiểm, em gọi 113.",
+          },
+        ]);
+        hand();
+        await say(
+          "hanh",
+          "Cháu xử lý giỏi lắm. Người sai là người kia, cháu không có lỗi gì hết.",
+          "happy",
+          "idle",
+        );
+      },
+      async () => {
+        set(
+          41,
+          { hanh: [1.75, 44.4, "happy", "idle"], me: [0.65, 43.1, "worried", "open"] },
+          0.1,
+        );
+        cam.x = 0.7;
+        await say("me", "{n}! Mẹ đây rồi. Con an toàn là tốt rồi.", "worried", "open");
+        await say(
+          "me",
+          "Mẹ sẽ báo công an. Con có nhớ người đó mặc áo màu gì không?",
+          "neutral",
+        );
+        const o = await pr((res) => {
+          clear("c");
+          bodyEl.append(el("p", "q", "Người đó mặc áo màu gì?"));
+          shuf(["Xanh ngọc", "Đỏ", "Xám", "Em không nhớ rõ"]).forEach((t) =>
+            acts.append(
+              btn(t, "o", () => {
+                snd("tap");
+                res(t);
+              }),
+            ),
+          );
+        });
+        if (o == "Xanh ngọc") {
+          stats([3, 4, 4]);
+          await say(
+            "me",
+            "Con quan sát kỹ thật. Chi tiết này giúp công an rất nhiều.",
+            "happy",
+          );
+        } else
+          await say(
+            "me",
+            o == "Em không nhớ rõ"
+              ? "Không sao cả. Lúc sợ thì ai cũng khó nhớ. Con nhớ được gì thì nói nấy."
+              : "Mẹ ghi lại nhé. Lúc sợ dễ nhớ nhầm, không sao cả, cô Hạnh cũng thấy người đó mặc áo xanh ngọc.",
+            "happy",
+          );
+        await say(
+          "me",
+          "Con nhớ nhé: người làm điều xấu có thể là người lạ, cũng có thể là người quen, đàn ông hay phụ nữ.",
+          "neutral",
+        );
+        await say(
+          "me",
+          "Bất cứ ai làm con thấy khó chịu, con cứ kể với mẹ. Mẹ luôn tin con.",
+          "happy",
+          "open",
+        );
+      },
+    ],
+    five: [
+      "Giữ khoảng cách vài bước chân với người làm em bất an, dù họ nói là quen bố mẹ.",
+      "Quà kèm lời dặn “đừng kể với ai” là dấu hiệu báo động.",
+      "Nói “Không”, hét to và chạy đến nơi có đèn, có người.",
+      "Người làm điều xấu có thể là người lạ hoặc người quen, nam hoặc nữ.",
+      "Chuyện xảy ra không bao giờ là lỗi của em. Kể ra lúc nào cũng không muộn.",
+    ],
+    ask: [
+      "Vì sao người có ý xấu hay dặn trẻ em phải giữ bí mật?",
+      "Trên đường từ trường về nhà em, những nơi nào có thể chạy tới nhờ giúp?",
+      "Nếu người làm em khó chịu là người quen của gia đình, em sẽ kể với ai và nói thế nào?",
+    ],
+  };
+/* PHẦN 13: Màn 2, Giờ ra chơi */
+  const HA = [-2.5, 4.75, "happy", "book", 0.49];
+  const GR = (b, t, d) => ({
+    bao: [0, 3, ...b],
+    trang: [-0.82, 3.15, ...t],
+    duy: [0.84, 3.25, ...d],
+    ha: HA,
+  });
+  const L2 = {
+    title: "Giờ ra chơi",
+    steps: [
+      async () => {
+        set(-1.2, GR(["happy", "phone"], ["happy", "idle"], ["neutral", "shy"]));
+        heroFace("happy");
+        await say(null, "Trống báo giờ ra chơi. Cô giáo vừa ra khỏi lớp.");
+        await say("bao", "{n}! Lại đây, có cái này hay lắm!", "happy", "phone");
+        await walk(0.4, "Giữ để bước tới chỗ các bạn");
+      },
+      async () => {
+        set(0.4, GR(["sly", "phone"], ["happy", "hips"], ["worried", "shy"]));
+        await say(
+          "bao",
+          "Anh họ tớ gửi cho cái video người lớn. Xem tí thôi, ai trong lớp chẳng xem rồi.",
+          "sly",
+          "phone",
+        );
+        await say("trang", "Suỵt, nhỏ thôi! {n} không dám xem à?", "sly", "hips");
+        await say(
+          null,
+          "Em thấy khó chịu, nhưng ai cũng đang nhìn em chờ câu trả lời.",
+          "worried",
+        );
+        await ask("Các bạn rủ xem video người lớn. Em sẽ làm gì?", [
+          {
+            k: "risk",
+            t: "Xem cùng cho khỏi bị chê",
+            act: () => camTo(0.75, 500),
+            undo: () => camTo(0.4, 400),
+            fb: "Video đó được dàn dựng, không giống tình cảm ngoài đời và không dành cho tuổi của em. Nếu đã lỡ xem và thấy hoang mang, em không hư. Hãy kể với người lớn em tin.",
+          },
+          {
+            k: "mid",
+            t: "Cười trừ rồi đứng im",
+            fb: "Im lặng không có nghĩa là đồng ý, nhưng các bạn có thể hiểu nhầm và ép tiếp. Một câu ngắn và rõ sẽ giúp em thoát ra nhanh hơn.",
+          },
+          {
+            k: "safe",
+            t: "“Không, tớ không xem. Cậu cũng tắt đi.”",
+            fx: [17, 20, 12],
+            act: async () => {
+              hand("stop");
+              await say("em", "Không, tớ không xem. Cậu cũng tắt đi.", "brave");
+              await say("bao", "Ơ… làm gì căng thế.", "shock");
+            },
+            fb: "Ngắn, rõ, không cần giải thích dài. Em cũng không chê bai ai, nên bạn dễ dừng lại hơn.",
+          },
+          {
+            k: "safe",
+            t: "“Thôi, ra sân đá cầu với tớ đi!”",
+            fx: [16, 16, 17],
+            act: async () => {
+              await say("em", "Thôi, ra sân đá cầu với tớ đi!", "happy");
+              await say("trang", "Đá cầu á? Nghe cũng được…", "happy", "idle");
+            },
+            fb: "Rủ sang việc khác vừa giúp em từ chối, vừa cho các bạn một lối ra mà không ai bị quê.",
+          },
+        ]);
+      },
+      async () => {
+        set(0.4, GR(["happy", "idle"], ["happy", "hips"], ["worried", "shy"]));
+        await say(
+          "trang",
+          "Vậy chơi Thật hay Thách đi! Duy thua ván trước rồi nhé.",
+          "happy",
+          "hips",
+        );
+        await looks(-0.62, 800);
+        await say(
+          "bao",
+          "Duy! Thách cậu ra ôm Hà, không được hỏi trước. Hà đang đọc sách kìa.",
+          "sly",
+          "cross",
+        );
+        await looks(0, 700);
+        await say("bao", "Không làm thì từ nay khỏi chơi chung!", "sly", "cross");
+        pose("duy", "sad", "shy");
+        await find(
+          "Ai trong nhóm đang thấy khó xử?",
+          [
+            {
+              n: "Bảo",
+              at: [0, 0.72, 3],
+              fb: "Bảo đang cười và khoanh tay. Hãy nhìn thêm các bạn khác.",
+            },
+            {
+              n: "Trang",
+              at: [-0.82, 0.7, 3.15],
+              fb: "Trang hùa theo cho vui. Hãy nhìn thêm các bạn khác.",
+            },
+            {
+              n: "Duy",
+              at: [0.84, 0.68, 3.25],
+              ok: 1,
+              fb: "Duy cúi mắt, tay ôm lấy người. Bạn ấy không muốn, nhưng chưa dám nói ra.",
+            },
+          ],
+          1,
+        );
+        await ask("Duy đang bị ép, còn Hà không hề biết gì. Em sẽ làm gì?", [
+          {
+            k: "risk",
+            t: "“Làm đi Duy, có gì đâu!”",
+            act: async () => {
+              await say("em", "Làm đi Duy, có gì đâu!");
+              await say("duy", "Tớ… tớ…", "sad");
+            },
+            fb: "Thêm một người hùa theo, Duy càng khó từ chối. Còn Hà có thể sợ và tổn thương, vì không ai được chạm vào bạn ấy khi bạn ấy chưa đồng ý.",
+          },
+          {
+            k: "mid",
+            t: "Quay đi, coi như không thấy",
+            fb: "Em không gây ra chuyện này, nhưng Duy đang một mình. Chỉ một câu của em cũng có thể thay đổi tình hình. Nếu ngại, em có thể đi báo thầy cô.",
+          },
+          {
+            k: "safe",
+            t: "“Duy không muốn thì thôi. Với lại phải hỏi Hà chứ!”",
+            fx: [16, 20, 17],
+            act: async () => {
+              hand("stop");
+              await say("em", "Duy không muốn thì thôi. Với lại phải hỏi Hà chứ!", "brave");
+              await say(
+                "trang",
+                "Ừ nhỉ… tớ cũng không thích bị ôm bất ngờ.",
+                "worried",
+                "idle",
+              );
+            },
+            fb: "Em bảo vệ được cả hai bạn. Muốn ôm hay chạm vào ai, phải hỏi trước và tôn trọng câu trả lời.",
+          },
+          {
+            k: "safe",
+            t: "“Duy ơi, đi lấy nước với tớ.”",
+            fx: [17, 14, 20],
+            act: async () => {
+              await say("em", "Duy ơi, đi lấy nước với tớ.", "happy");
+              await say("duy", "Ừ! Đi, đi luôn!", "happy", "idle");
+            },
+            fb: "Kéo bạn ra khỏi tình huống là cách giúp khéo léo và an toàn, không cần cãi nhau với ai.",
+          },
+        ]);
+        hand();
+        await say("duy", "Cảm ơn cậu. Tớ không biết phải từ chối thế nào.", "happy", "idle");
+      },
+      async () => {
+        set(0.4, GR(["sly", "phone"], ["neutral", "idle"], ["worried", "idle"]));
+        mood("tense");
+        await say(
+          "bao",
+          "Thôi được. Nhóm chat mình mỗi người gửi một tấm ảnh riêng tư. Đến lượt {n}.",
+          "sly",
+          "phone",
+        );
+        await say(
+          "bao",
+          "Ai cũng làm rồi. Không gửi là đồ nhát, nghỉ chơi luôn!",
+          "angry",
+          "phone",
+        );
+        await ask("Bảo ép em gửi ảnh riêng tư. Em sẽ làm gì?", [
+          {
+            k: "risk",
+            t: "Gửi một tấm rồi xóa ngay",
+            fb: "Ảnh đã gửi thì em không còn kiểm soát được nữa: người khác có thể lưu và chuyển tiếp. Nếu chuyện đã xảy ra, đó không phải lỗi của em. Đừng gửi thêm, giữ lại tin nhắn và nói ngay với người lớn hoặc gọi 111.",
+          },
+          {
+            k: "mid",
+            t: "“Để tối về tớ gửi.”",
+            fb: "Em đã không gửi, tốt lắm. Nhưng hẹn lại thì tối nay bạn sẽ hỏi tiếp. Từ chối hẳn ngay bây giờ sẽ nhẹ nhõm hơn.",
+          },
+          {
+            k: "safe",
+            t: "“Không. Bạn bè thật thì không ép nhau như thế.”",
+            fx: [18, 21, 13],
+            act: async () => {
+              hand("stop");
+              await say("em", "Không. Bạn bè thật thì không ép nhau như thế.", "brave");
+              await say("bao", "…", "shock", "idle");
+            },
+            fb: "“Không làm thì nghỉ chơi” là lời ép buộc, không phải tình bạn. Em có quyền từ chối bất kỳ ai, kể cả bạn thân.",
+          },
+          {
+            k: "safe",
+            t: "“Tớ không gửi. Tớ đi gặp cô Lan đây.”",
+            fx: [19, 17, 20],
+            act: async () => {
+              await say("em", "Tớ không gửi. Tớ đi gặp cô Lan đây.", "brave");
+              await say("bao", "Khoan, đừng… tớ chỉ đùa thôi mà!", "shock", "up");
+            },
+            fb: "Từ chối rồi rời đi và tìm người lớn là cách rất an toàn. Ép người khác gửi ảnh riêng tư là chuyện nghiêm trọng, thầy cô cần biết.",
+          },
+        ]);
+        mood();
+        hand();
+        await order("Công thức từ chối 3 bước. Chạm theo đúng thứ tự:", [
+          "Nói “Không” thật rõ",
+          "Nói ngắn gọn điều mình nghĩ",
+          "Rời đi và tìm người mình tin",
+        ]);
+      },
+      async () => {
+        set(1.2, { duy: [0.1, 3.2, "worried", "shy"], ha: HA });
+        await say("duy", "Tớ muốn kể với cô, mà sợ bị gọi là mách lẻo.", "worried", "shy");
+        await ask("Duy đang phân vân. Em nói gì với bạn?", [
+          {
+            k: "risk",
+            t: "“Đăng lên mạng bóc phốt Bảo cho chừa!”",
+            fb: "Đăng lên mạng có thể làm lộ chuyện của cả Duy và Hà, rồi kéo theo nhiều tổn thương hơn. Hãy đưa chuyện này đến người có thể giải quyết.",
+          },
+          {
+            k: "mid",
+            t: "“Ừ, thôi kệ đi, chắc các bạn chừa rồi.”",
+            fb: "Có thể các bạn sẽ dừng, cũng có thể không. Nếu im lặng, lần sau người bị ép có thể là bạn khác. Báo với người lớn là để giúp tất cả, kể cả Bảo.",
+          },
+          {
+            k: "safe",
+            t: "“Nói để bảo vệ bạn thì không phải mách lẻo. Tớ đi cùng cậu.”",
+            fx: [16, 17, 24],
+            act: async () => {
+              await say(
+                "em",
+                "Nói để bảo vệ bạn thì không phải mách lẻo. Tớ đi cùng cậu.",
+                "happy",
+              );
+              await say("duy", "Có cậu đi cùng thì tớ đỡ run hơn nhiều.", "happy", "idle");
+            },
+            fb: "Mách lẻo là để bạn bị phạt. Nhờ giúp là để mọi người được an toàn. Có người đi cùng sẽ dễ nói hơn rất nhiều.",
+          },
+          {
+            k: "safe",
+            t: "“Ngại nói thì mình viết thư cho phòng tư vấn, hoặc gọi 111.”",
+            fx: [16, 15, 24],
+            act: async () => {
+              await say(
+                "em",
+                "Ngại nói thì mình viết thư cho phòng tư vấn, hoặc gọi 111.",
+                "happy",
+              );
+              await say(
+                "duy",
+                "Viết ra thì tớ làm được! Rồi mình đưa cho cô Lan nhé.",
+                "happy",
+                "idle",
+              );
+            },
+            fb: "Có nhiều cách để nhờ giúp: nói trực tiếp, viết thư, nhắn tin hay gọi điện. Em chọn cách nào thấy thoải mái nhất cũng được.",
+          },
+        ]);
+      },
+      async () => {
+        set(1.2, {
+          lan: [-0.25, 3.5, "happy", "open"],
+          duy: [0.75, 3.6, "neutral", "idle"],
+        });
+        await say(
+          "lan",
+          "Cảm ơn hai em đã tin cô. Các em không làm gì sai cả.",
+          "happy",
+          "open",
+        );
+        await say(
+          "lan",
+          "Cô sẽ nói chuyện riêng với Bảo và Trang, và báo cho gia đình các bạn cùng giúp.",
+          "neutral",
+          "idle",
+        );
+        await say(null, "Vài hôm sau, Bảo đến tìm em.");
+        set(1.2, {
+          bao: [-0.1, 3.3, "sad", "shy"],
+          duy: [0.85, 3.7, "neutral", "idle"],
+        });
+        await say(
+          "bao",
+          "Tớ xin lỗi cậu và Duy. Tớ cứ tưởng làm thế mới ngầu.",
+          "sad",
+          "shy",
+        );
+        const o = await pr((res) => {
+          clear("c");
+          bodyEl.append(el("p", "q", "Em trả lời Bảo thế nào?"));
+          shuf([
+            "“Cảm ơn cậu đã nói. Đừng ép ai nữa nhé.”",
+            "“Tớ vẫn hơi buồn, cho tớ thêm thời gian.”",
+          ]).forEach((t) =>
+            acts.append(
+              btn(t, "o", () => {
+                snd("tap");
+                res(t);
+              }),
+            ),
+          );
+        });
+        stats([2, 4, 4]);
+        await say(
+          "bao",
+          o.includes("buồn")
+            ? "Ừ, tớ hiểu. Tớ sẽ chờ, và sẽ không làm thế nữa."
+            : "Tớ hứa. Mà… chiều đá cầu không?",
+          o.includes("buồn") ? "neutral" : "happy",
+          "idle",
+        );
+        await say(
+          null,
+          o.includes("buồn")
+            ? "Em không bắt buộc phải tha thứ ngay. Cảm xúc của em cũng cần được tôn trọng."
+            : "Tình bạn tốt là khi ai cũng được nói “không” mà không sợ mất nhau.",
+          "happy",
+        );
+      },
+    ],
+    five: [
+      "Cơ thể em là của em. Em có quyền nói “không” với bất kỳ ai, kể cả bạn thân.",
+      "Im lặng không phải là đồng ý. Muốn chạm vào ai, phải hỏi trước và tôn trọng câu trả lời.",
+      "Không gửi, không lưu, không chuyển tiếp ảnh riêng tư của mình hay của bạn.",
+      "Video người lớn được dàn dựng và không dành cho lứa tuổi của em.",
+      "Nhờ người lớn giúp không phải là mách lẻo.",
+    ],
+    ask: [
+      "Câu “không làm thì nghỉ chơi” khiến em cảm thấy thế nào? Vì sao nó khó từ chối?",
+      "Nếu là Trang, em có thể làm gì khác đi để giúp Duy?",
+      "Nếu một bạn kể rằng ảnh riêng tư của bạn ấy đã bị phát tán, em nên nói gì và làm gì đầu tiên?",
+    ],
+  };
+  const LV = { 1: L1, 2: L2 };
+/* PHẦN 14: Chuyển màn hình, chấm điểm và khởi động */
+  let turn = 0;
+  function show(v) {
+    S.view = v;
+    for (const [k, i] of [
+      ["home", "home"],
+      ["cast", "castv"],
+      ["game", "game"],
+      ["end", "end"],
+    ])
+      $("#" + i).hidden = k !== v;
+    scrollTo(0, 0);
+  }
+  const stop = () => {
+    turn++;
+    const a = abort;
+    abort = null;
+    skip = null;
+    walkKey = null;
+    a && a(QUIT);
+  };
+  const hash = (h) => {
+    try {
+      if (location.hash.slice(1) !== h) history.replaceState(null, "", h ? "#" + h : "#");
+    } catch {}
+  };
+  async function play(lv, from = 0) {
+    stop();
+    const me = turn;
+    S.lv = lv;
+    show("game");
+    hash("man-" + lv);
+    if (!from) {
+      S.sc = [26, 26, 26];
+      S.log = [];
+    }
+    for (const k in act) rm(k);
+    hf = "";
+    heroFace("neutral");
+    stats();
+    clear();
+    V.hy = 0;
+    measure();
+    try {
+      for (let i = from; i < LV[lv].steps.length; i++) {
+        S.step = i;
+        S.mark = { sc: [...S.sc], log: [...S.log] };
+        await LV[lv].steps[i]();
+      }
+      if (me === turn) {
+        S.done[lv] = 1;
+        keep();
+        finish();
+      }
+    } catch (e) {
+      if (e !== QUIT) throw e;
+    }
+  }
+  function finish() {
+    stop();
+    try { window.parent && window.parent !== window && window.parent.postMessage({ type: 'luachon-level-done', lv: S.lv, sc: S.sc }, '*'); } catch {}
+    const [a, b, c] = S.sc,
+      L = LV[S.lv],
+      lo = Math.min(a, b, c);
+    const E =
+      lo >= 78
+        ? [
+            "Tấm khiên vững vàng",
+            "Em giữ được bình tĩnh, nói rõ điều mình muốn và biết tìm người giúp. Hãy chia sẻ cách của em với các bạn.",
+          ]
+        : a + b >= 130 && c <= Math.min(a, b)
+          ? [
+              "Dũng cảm, nhưng không cần một mình",
+              "Em phản ứng nhanh và dứt khoát. Lần tới, hãy kể với người lớn sớm hơn nữa, vì có người đứng cạnh thì em càng mạnh.",
+            ]
+          : c >= 60
+            ? [
+                "Người biết tìm điểm tựa",
+                "Em biết nhờ giúp, đó là một sức mạnh lớn. Hãy luyện thêm câu “Không” thật to và rõ.",
+              ]
+            : [
+                "Mỗi lần thử, em mạnh hơn",
+                "Em vừa học được nhiều dấu hiệu quan trọng. Chơi lại lần nữa và thử cách khác nhé, không ai giỏi ngay từ đầu.",
+              ];
+    show("end");
+    hash("");
+    $("#el").textContent = `Màn ${S.lv}: ${L.title}`;
+    $("#et").textContent = E[0];
+    $("#ex").textContent = `${nm()} ơi! ${E[1]}`;
+    $("#em").innerHTML = ["An toàn", "Tự tin", "Kết nối"]
+      .map((t, i) => `<div>${t}<b>${S.sc[i]}/100</b></div>`)
+      .join("");
+    $("#eh .hero").innerHTML = person(S.hero, "happy", "wave");
+    $("#pick").innerHTML = S.log
+      .map(
+        (r) =>
+          `<li class="${r.k}"><b>${esc(r.q)}</b>${esc(r.t)}${r.end && r.end !== r.t ? `<span>Sau đó em chọn lại: ${esc(r.end)}</span>` : ""}</li>`,
+      )
+      .join("");
+    $("#five").innerHTML = L.five.map((t) => `<li>${t}</li>`).join("");
+    $("#ask3 ul").innerHTML = L.ask.map((t) => `<li>${t}</li>`).join("");
+    $("#eother").textContent =
+      S.lv == 1 ? "Chơi Màn 2: Giờ ra chơi" : "Chơi Màn 1: Con đường về nhà";
+    snd("win");
+  }
+  function homeArt() {
+    paint($("#artc"), 1, { x: 0, y: 1.45, z: 12, yaw: 0 }, { hy: 0.62 });
+    const [a, b] = $$("#lvs canvas");
+    paint(a, 1, { x: 0, y: 1.45, z: 20, yaw: 0.04 }, { hy: 0.6 });
+    paint(b, 2, { x: 0, y: 1.45, z: 0.2, yaw: -0.06 }, { hy: 0.52 });
+  }
+  function home() {
+    stop();
+    show("home");
+    hash("");
+    $("#h-" + S.hero).checked = true;
+    $("#ten").value = S.name;
+    $("#ten").placeholder = C[S.hero].n;
+    $("#go1 i").hidden = !S.done[1];
+    $("#go2 i").hidden = !S.done[2];
+    homeArt();
+  }
+  function cast() {
+    stop();
+    show("cast");
+    hash("nhan-vat");
+  }
+  $$("#who label.h svg").forEach(
+    (e, i) => (e.outerHTML = person(i ? "nu" : "nam", "happy", 0, 1)),
+  );
+  $("#cast").innerHTML = [
+    ["bao", "sly", "cross"],
+    ["duy", "happy", "idle"],
+    ["nam", "happy", "wave"],
+    ["nu", "brave", "hips"],
+    ["trang", "happy", "idle"],
+    ["lan", "happy", "open"],
+  ]
+    .map((a) => person(...a))
+    .join("");
+  $("#go1 .pic").insertAdjacentHTML(
+    "beforeend",
+    person("man", "happy", "wave").replace(
+      'class="p"',
+      'class="p" style="left:50%;margin-left:-60px;bottom:-24px;height:150px"',
+    ),
+  );
+  $("#go2 .pic").insertAdjacentHTML(
+    "beforeend",
+    [
+      ["trang", "happy", "hips", 18],
+      ["bao", "sly", "phone", 38],
+      ["duy", "worried", "shy", 58],
+    ]
+      .map(([a, b, c, l]) =>
+        person(a, b, c).replace('class="p"', `class="p" style="left:${l}%"`),
+      )
+      .join(""),
+  );
+  const FS = ["happy", "neutral", "worried", "brave", "sad", "shock", "sly", "angry"];
+  Object.entries(C).forEach(([id, c]) => {
+    const b = document.createElement("button");
+    let i = FS.indexOf(c.f);
+    b.innerHTML = `<span class="b" style="background:${c.bg}">${person(id, c.f, { man: "gift", hanh: "open", me: "open", bao: "phone", trang: "hips", duy: "shy", ha: "book", lan: "open", nam: "wave" }[id] || "idle")}</span><span class="t"><b>${c.n}</b>${c.d}</span>`;
+    b.onclick = () => {
+      i = (i + 1) % FS.length;
+      b.querySelector(".f").innerHTML = face(FS[i], c);
+      snd("tap");
+    };
+    $("#grid").append(b);
+  });
+  $("#cover ul").innerHTML = [2, 3, 4, 5, 6, 7, 8, 9]
+    .map(
+      (a) =>
+        `<li>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((b) => `${a} × ${b} = ${a * b}`).join("<br>")}</li>`,
+    )
+    .join("");
+  $$("[name=hero]").forEach(
+    (r) =>
+      (r.onchange = () => {
+        S.hero = r.value;
+        $("#ten").placeholder = C[S.hero].n;
+        keep();
+      }),
+  );
+  $("#ten").oninput = (e) => {
+    S.name = e.target.value;
+    keep();
+  };
+  $("#go1").onclick = () => {
+    snd("tap");
+    play(1);
+  };
+  $("#go2").onclick = () => {
+    snd("tap");
+    play(2);
+  };
+  $("#bcast").onclick = cast;
+  $("#cback").onclick = home;
+  $("#bmenu").onclick = home;
+  $("#ehome").onclick = home;
+  $("#eagain").onclick = () => play(S.lv);
+  $("#eother").onclick = () => play(3 - S.lv);
+  $$("[data-help]").forEach((b) => (b.onclick = () => $("#help").showModal()));
+  $("#hx").onclick = () => $("#help").close();
+  const ttl = document.title,
+    cover = (v) => {
+      $("#cover").hidden = !v;
+      document.title = v ? "Ôn tập Toán" : ttl;
+    };
+  $("#bexit").onclick = () => cover(1);
+  $("#cvb").onclick = () => cover(0);
+  const sb = $("#bsnd");
+  sb.setAttribute("aria-pressed", S.snd);
+  sb.onclick = () => {
+    S.snd = !S.snd;
+    sb.setAttribute("aria-pressed", S.snd);
+    keep();
+    snd("tap");
+  };
+  const route = () => {
+    const h = location.hash;
+    h == "#man-1" ? play(1) : h == "#man-2" ? play(2) : h == "#nhan-vat" ? cast() : home();
+  };
+  addEventListener("hashchange", route);
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => ({
+    v: S.view,
+    lv: S.lv,
+    step: S.step,
+    mark: S.mark,
+    hero: S.hero,
+    name: S.name,
+    sc: S.sc,
+    log: S.log,
+  }));
+  const start = (d) => {
+    if (d && d.v) {
+      S.hero = d.hero || S.hero;
+      S.name = d.name || "";
+      if (d.v == "game" && d.mark) {
+        S.sc = d.mark.sc;
+        S.log = d.mark.log;
+        return play(d.lv, d.step);
+      }
+      if (d.v == "end") {
+        S.lv = d.lv;
+        S.sc = d.sc;
+        S.log = d.log;
+        return finish();
+      }
+      if (d.v == "cast") return cast();
+    }
+    route();
+  };
+  hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+    </script>
+  </body>
+</html>
