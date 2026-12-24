@@ -772,25 +772,25 @@
 
   /* ============================================================================
    * BỘ TRUYỆN MẪU LOẠI 2: Ảnh đã có sẵn lời thoại/bong bóng trên tranh
-   * Nạp từ thư mục images/bao-ve-ban-than/: bia-00.jpg và trang-01.jpg -> trang-15.jpg
+   * Nạp từ thư mục images/hanh-trinh-lon-khon/: bia-00.jpg và trang-01.jpg -> trang-15.jpg
    * ============================================================================ */
   var pageFiles = [
-    { filename: 'bao-ve-ban-than/bia-00.jpg', title: 'Trang bìa: Cơ thể của bạn – Quyền của bạn' },
-    { filename: 'bao-ve-ban-than/trang-01.jpg', title: 'Trang 1: Chiếc áo chật và những ngượng ngùng' },
-    { filename: 'bao-ve-ban-than/trang-02.jpg', title: 'Trang 2: Ranh giới vô hình' },
-    { filename: 'bao-ve-ban-than/trang-03.jpg', title: 'Trang 3: Quy tắc đồ bơi (Vùng riêng tư)' },
-    { filename: 'bao-ve-ban-than/trang-04.jpg', title: 'Trang 4: Phân biệt "đụng chạm an toàn" và "không an toàn"' },
-    { filename: 'bao-ve-ban-than/trang-05.jpg', title: 'Trang 5: Chiếc bẫy của sự "thấu hiểu"' },
-    { filename: 'bao-ve-ban-than/trang-06.jpg', title: 'Trang 6: Cái bẫy mang tên "Quà tặng và sự giúp đỡ"' },
-    { filename: 'bao-ve-ban-than/trang-07.jpg', title: 'Trang 7: Kẻ săn mồi sau màn hình' },
-    { filename: 'bao-ve-ban-than/trang-08.jpg', title: 'Trang 8: Áp lực từ "sự tò mò" của bạn bè' },
-    { filename: 'bao-ve-ban-than/trang-09.jpg', title: 'Trang 9: Ranh giới trong tình cảm gà bông' },
-    { filename: 'bao-ve-ban-than/trang-10.jpg', title: 'Trang 10: Khi kẻ xâm hại là người quen' },
-    { filename: 'bao-ve-ban-than/trang-11.jpg', title: 'Trang 11: Quy tắc 3 bước: HÉT - CHẠY - KỂ' },
-    { filename: 'bao-ve-ban-than/trang-12.jpg', title: 'Trang 12: Tìm kiếm "Người lớn tin cậy"' },
-    { filename: 'bao-ve-ban-than/trang-13.jpg', title: 'Trang 13: Mạng lưới bảo vệ quanh ta' },
-    { filename: 'bao-ve-ban-than/trang-14.jpg', title: 'Trang 14: Yêu thương cơ thể đang lớn' },
-    { filename: 'bao-ve-ban-than/trang-15.jpg', title: 'Trang 15: Lời nhắn gửi cuối sách' }
+    { filename: 'hanh-trinh-lon-khon/bia-00.jpg', title: 'Trang bìa: Cơ thể của bạn – Quyền của bạn' },
+    { filename: 'hanh-trinh-lon-khon/trang-01.jpg', title: 'Trang 1: Chiếc áo chật và những ngượng ngùng' },
+    { filename: 'hanh-trinh-lon-khon/trang-02.jpg', title: 'Trang 2: Ranh giới vô hình' },
+    { filename: 'hanh-trinh-lon-khon/trang-03.jpg', title: 'Trang 3: Quy tắc đồ bơi (Vùng riêng tư)' },
+    { filename: 'hanh-trinh-lon-khon/trang-04.jpg', title: 'Trang 4: Phân biệt "đụng chạm an toàn" và "không an toàn"' },
+    { filename: 'hanh-trinh-lon-khon/trang-05.jpg', title: 'Trang 5: Chiếc bẫy của sự "thấu hiểu"' },
+    { filename: 'hanh-trinh-lon-khon/trang-06.jpg', title: 'Trang 6: Cái bẫy mang tên "Quà tặng và sự giúp đỡ"' },
+    { filename: 'hanh-trinh-lon-khon/trang-07.jpg', title: 'Trang 7: Kẻ săn mồi sau màn hình' },
+    { filename: 'hanh-trinh-lon-khon/trang-08.jpg', title: 'Trang 8: Áp lực từ "sự tò mò" của bạn bè' },
+    { filename: 'hanh-trinh-lon-khon/trang-09.jpg', title: 'Trang 9: Ranh giới trong tình cảm gà bông' },
+    { filename: 'hanh-trinh-lon-khon/trang-10.jpg', title: 'Trang 10: Khi kẻ xâm hại là người quen' },
+    { filename: 'hanh-trinh-lon-khon/trang-11.jpg', title: 'Trang 11: Quy tắc 3 bước: HÉT - CHẠY - KỂ' },
+    { filename: 'hanh-trinh-lon-khon/trang-12.jpg', title: 'Trang 12: Tìm kiếm "Người lớn tin cậy"' },
+    { filename: 'hanh-trinh-lon-khon/trang-13.jpg', title: 'Trang 13: Mạng lưới bảo vệ quanh ta' },
+    { filename: 'hanh-trinh-lon-khon/trang-14.jpg', title: 'Trang 14: Yêu thương cơ thể đang lớn' },
+    { filename: 'hanh-trinh-lon-khon/trang-15.jpg', title: 'Trang 15: Lời nhắn gửi cuối sách' }
   ];
 
   var pages = pageFiles.map(function (item, idx) {
@@ -813,8 +813,8 @@
     category: 'life-skills',
     description:
       'Đồng hành cùng hai bạn học sinh THCS Minh và An khám phá những thay đổi kỳ diệu của tuổi dậy thì, xây dựng "Vòng tròn an toàn", nhận diện cạm bẫy ngoài đời lẫn trên mạng, và làm chủ Quy tắc 3 bước HÉT - CHẠY - KỂ cùng Tổng đài 111.',
-    coverFilename: 'bao-ve-ban-than/bia-00.jpg',
-    coverUrl: encodeImagePath('bao-ve-ban-than/bia-00.jpg'),
+    coverFilename: 'hanh-trinh-lon-khon/bia-00.jpg',
+    coverUrl: encodeImagePath('hanh-trinh-lon-khon/bia-00.jpg'),
     totalContentPages: 15,
     pages: pages,
     completionBadge: {
